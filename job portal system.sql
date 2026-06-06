@@ -1,0 +1,2586 @@
+--------------------------------------------------------
+--  File created - Tuesday-May-13-2025   
+--------------------------------------------------------
+--------------------------------------------------------
+--  DDL for Sequence APPLICATION_ID_SEQ
+--------------------------------------------------------
+
+   CREATE SEQUENCE  "PROJECT_ADMIN"."APPLICATION_ID_SEQ"  MINVALUE 1 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 21 CACHE 20 NOORDER  NOCYCLE ;
+--------------------------------------------------------
+--  DDL for Sequence COMPANY_ID_SEQ
+--------------------------------------------------------
+
+   CREATE SEQUENCE  "PROJECT_ADMIN"."COMPANY_ID_SEQ"  MINVALUE 1 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 21 CACHE 20 NOORDER  NOCYCLE ;
+--------------------------------------------------------
+--  DDL for Sequence INDUSTRY_ID_SEQ
+--------------------------------------------------------
+
+   CREATE SEQUENCE  "PROJECT_ADMIN"."INDUSTRY_ID_SEQ"  MINVALUE 1 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 21 CACHE 20 NOORDER  NOCYCLE ;
+--------------------------------------------------------
+--  DDL for Sequence JOB_POSTING_ID_SEQ
+--------------------------------------------------------
+
+   CREATE SEQUENCE  "PROJECT_ADMIN"."JOB_POSTING_ID_SEQ"  MINVALUE 1 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 21 CACHE 20 NOORDER  NOCYCLE ;
+--------------------------------------------------------
+--  DDL for Sequence JOB_SEEKER_ID_SEQ
+--------------------------------------------------------
+
+   CREATE SEQUENCE  "PROJECT_ADMIN"."JOB_SEEKER_ID_SEQ"  MINVALUE 1 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 21 CACHE 20 NOORDER  NOCYCLE ;
+--------------------------------------------------------
+--  DDL for Sequence NOTIFICATION_ID_SEQ
+--------------------------------------------------------
+
+   CREATE SEQUENCE  "PROJECT_ADMIN"."NOTIFICATION_ID_SEQ"  MINVALUE 1 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 21 CACHE 20 NOORDER  NOCYCLE ;
+--------------------------------------------------------
+--  DDL for Sequence REPORT_ID_SEQ
+--------------------------------------------------------
+
+   CREATE SEQUENCE  "PROJECT_ADMIN"."REPORT_ID_SEQ"  MINVALUE 1 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE ;
+--------------------------------------------------------
+--  DDL for Sequence SKILL_ID_SEQ
+--------------------------------------------------------
+
+   CREATE SEQUENCE  "PROJECT_ADMIN"."SKILL_ID_SEQ"  MINVALUE 1 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 21 CACHE 20 NOORDER  NOCYCLE ;
+--------------------------------------------------------
+--  DDL for Table APPLICATIONS
+--------------------------------------------------------
+
+  CREATE TABLE "PROJECT_ADMIN"."APPLICATIONS" 
+   (	"APPLICATION_ID" NUMBER, 
+	"JOB_POSTING_ID" NUMBER, 
+	"JOB_SEEKER_ID" NUMBER, 
+	"APPLICATION_DATE" DATE DEFAULT SYSDATE, 
+	"COVER_LETTER" CLOB, 
+	"STATUS" VARCHAR2(20 BYTE), 
+	"MATCH_PERCENTAGE" NUMBER(3,0)
+   ) SEGMENT CREATION IMMEDIATE 
+  PCTFREE 10 PCTUSED 40 INITRANS 1 MAXTRANS 255 NOCOMPRESS LOGGING
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS" 
+ LOB ("COVER_LETTER") STORE AS BASICFILE (
+  TABLESPACE "USERS" ENABLE STORAGE IN ROW CHUNK 8192 RETENTION 
+  NOCACHE LOGGING 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)) ;
+--------------------------------------------------------
+--  DDL for Table COMPANIES
+--------------------------------------------------------
+
+  CREATE TABLE "PROJECT_ADMIN"."COMPANIES" 
+   (	"COMPANY_ID" NUMBER, 
+	"COMPANY_NAME" VARCHAR2(100 BYTE), 
+	"INDUSTRY_ID" NUMBER, 
+	"LOCATION" VARCHAR2(100 BYTE), 
+	"DESCRIPTION" VARCHAR2(4000 BYTE), 
+	"WEBSITE" VARCHAR2(255 BYTE), 
+	"REGISTRATION_DATE" DATE DEFAULT SYSDATE, 
+	"CONTACT_EMAIL" VARCHAR2(100 BYTE), 
+	"CONTACT_PHONE" VARCHAR2(20 BYTE), 
+	"USERNAME" VARCHAR2(50 BYTE), 
+	"PASSWORD" VARCHAR2(100 BYTE)
+   ) SEGMENT CREATION IMMEDIATE 
+  PCTFREE 10 PCTUSED 40 INITRANS 1 MAXTRANS 255 NOCOMPRESS LOGGING
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS" ;
+--------------------------------------------------------
+--  DDL for Table INDUSTRIES
+--------------------------------------------------------
+
+  CREATE TABLE "PROJECT_ADMIN"."INDUSTRIES" 
+   (	"INDUSTRY_ID" NUMBER, 
+	"INDUSTRY_NAME" VARCHAR2(100 BYTE)
+   ) SEGMENT CREATION IMMEDIATE 
+  PCTFREE 10 PCTUSED 40 INITRANS 1 MAXTRANS 255 NOCOMPRESS LOGGING
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS" ;
+--------------------------------------------------------
+--  DDL for Table JOB_POSTINGS
+--------------------------------------------------------
+
+  CREATE TABLE "PROJECT_ADMIN"."JOB_POSTINGS" 
+   (	"JOB_POSTING_ID" NUMBER, 
+	"COMPANY_ID" NUMBER, 
+	"TITLE" VARCHAR2(100 BYTE), 
+	"DESCRIPTION" CLOB, 
+	"LOCATION" VARCHAR2(100 BYTE), 
+	"SALARY_MIN" NUMBER, 
+	"SALARY_MAX" NUMBER, 
+	"EXPERIENCE_REQUIRED" NUMBER(2,0), 
+	"EDUCATION_REQUIRED" VARCHAR2(255 BYTE), 
+	"POSTING_DATE" DATE DEFAULT SYSDATE, 
+	"DEADLINE_DATE" DATE, 
+	"STATUS" VARCHAR2(20 BYTE), 
+	"JOB_TYPE" VARCHAR2(50 BYTE)
+   ) SEGMENT CREATION IMMEDIATE 
+  PCTFREE 10 PCTUSED 40 INITRANS 1 MAXTRANS 255 NOCOMPRESS LOGGING
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS" 
+ LOB ("DESCRIPTION") STORE AS BASICFILE (
+  TABLESPACE "USERS" ENABLE STORAGE IN ROW CHUNK 8192 RETENTION 
+  NOCACHE LOGGING 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)) ;
+--------------------------------------------------------
+--  DDL for Table JOB_POSTING_SKILLS
+--------------------------------------------------------
+
+  CREATE TABLE "PROJECT_ADMIN"."JOB_POSTING_SKILLS" 
+   (	"JOB_POSTING_ID" NUMBER, 
+	"SKILL_ID" NUMBER, 
+	"IMPORTANCE_LEVEL" NUMBER(1,0)
+   ) SEGMENT CREATION IMMEDIATE 
+  PCTFREE 10 PCTUSED 40 INITRANS 1 MAXTRANS 255 NOCOMPRESS LOGGING
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS" ;
+--------------------------------------------------------
+--  DDL for Table JOB_SEEKERS
+--------------------------------------------------------
+
+  CREATE TABLE "PROJECT_ADMIN"."JOB_SEEKERS" 
+   (	"JOB_SEEKER_ID" NUMBER, 
+	"FIRST_NAME" VARCHAR2(50 BYTE), 
+	"LAST_NAME" VARCHAR2(50 BYTE), 
+	"EMAIL" VARCHAR2(100 BYTE), 
+	"PHONE" VARCHAR2(20 BYTE), 
+	"LOCATION" VARCHAR2(100 BYTE), 
+	"RESUME_TEXT" CLOB, 
+	"EXPERIENCE_YEARS" NUMBER(2,0), 
+	"EDUCATION" VARCHAR2(255 BYTE), 
+	"DESIRED_SALARY" NUMBER, 
+	"PREFERRED_LOCATION" VARCHAR2(100 BYTE), 
+	"REGISTRATION_DATE" DATE DEFAULT SYSDATE, 
+	"LAST_LOGIN" DATE, 
+	"USERNAME" VARCHAR2(50 BYTE), 
+	"PASSWORD" VARCHAR2(100 BYTE)
+   ) SEGMENT CREATION IMMEDIATE 
+  PCTFREE 10 PCTUSED 40 INITRANS 1 MAXTRANS 255 NOCOMPRESS LOGGING
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS" 
+ LOB ("RESUME_TEXT") STORE AS BASICFILE (
+  TABLESPACE "USERS" ENABLE STORAGE IN ROW CHUNK 8192 RETENTION 
+  NOCACHE LOGGING 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)) ;
+--------------------------------------------------------
+--  DDL for Table JOB_SEEKER_SKILLS
+--------------------------------------------------------
+
+  CREATE TABLE "PROJECT_ADMIN"."JOB_SEEKER_SKILLS" 
+   (	"JOB_SEEKER_ID" NUMBER, 
+	"SKILL_ID" NUMBER, 
+	"PROFICIENCY_LEVEL" NUMBER(1,0), 
+	"YEARS_EXPERIENCE" NUMBER(2,0)
+   ) SEGMENT CREATION IMMEDIATE 
+  PCTFREE 10 PCTUSED 40 INITRANS 1 MAXTRANS 255 NOCOMPRESS LOGGING
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS" ;
+--------------------------------------------------------
+--  DDL for Table NOTIFICATIONS
+--------------------------------------------------------
+
+  CREATE TABLE "PROJECT_ADMIN"."NOTIFICATIONS" 
+   (	"NOTIFICATION_ID" NUMBER, 
+	"JOB_SEEKER_ID" NUMBER, 
+	"JOB_POSTING_ID" NUMBER, 
+	"NOTIFICATION_TYPE" VARCHAR2(50 BYTE), 
+	"NOTIFICATION_MESSAGE" VARCHAR2(4000 BYTE), 
+	"CREATION_DATE" DATE DEFAULT SYSDATE, 
+	"IS_READ" NUMBER(1,0) DEFAULT 0
+   ) SEGMENT CREATION IMMEDIATE 
+  PCTFREE 10 PCTUSED 40 INITRANS 1 MAXTRANS 255 NOCOMPRESS LOGGING
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS" ;
+--------------------------------------------------------
+--  DDL for Table REPORT_VIEWS
+--------------------------------------------------------
+
+  CREATE TABLE "PROJECT_ADMIN"."REPORT_VIEWS" 
+   (	"REPORT_ID" NUMBER, 
+	"REPORT_NAME" VARCHAR2(100 BYTE), 
+	"LAST_UPDATED" DATE DEFAULT SYSDATE, 
+	"REPORT_DATA" CLOB
+   ) SEGMENT CREATION IMMEDIATE 
+  PCTFREE 10 PCTUSED 40 INITRANS 1 MAXTRANS 255 NOCOMPRESS LOGGING
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS" 
+ LOB ("REPORT_DATA") STORE AS BASICFILE (
+  TABLESPACE "USERS" ENABLE STORAGE IN ROW CHUNK 8192 RETENTION 
+  NOCACHE LOGGING 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)) ;
+--------------------------------------------------------
+--  DDL for Table SKILLS
+--------------------------------------------------------
+
+  CREATE TABLE "PROJECT_ADMIN"."SKILLS" 
+   (	"SKILL_ID" NUMBER, 
+	"SKILL_NAME" VARCHAR2(100 BYTE)
+   ) SEGMENT CREATION IMMEDIATE 
+  PCTFREE 10 PCTUSED 40 INITRANS 1 MAXTRANS 255 NOCOMPRESS LOGGING
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS" ;
+--------------------------------------------------------
+--  DDL for View VW_ACTIVE_JOB_POSTINGS
+--------------------------------------------------------
+
+  CREATE OR REPLACE FORCE VIEW "PROJECT_ADMIN"."VW_ACTIVE_JOB_POSTINGS" ("JOB_POSTING_ID", "TITLE", "DESCRIPTION", "LOCATION", "SALARY_MIN", "SALARY_MAX", "EXPERIENCE_REQUIRED", "EDUCATION_REQUIRED", "POSTING_DATE", "DEADLINE_DATE", "JOB_TYPE", "COMPANY_ID", "COMPANY_NAME", "COMPANY_WEBSITE", "INDUSTRY_NAME", "APPLICATION_COUNT") AS 
+  SELECT 
+    jp.job_posting_id,
+    jp.title,
+    jp.description,
+    jp.location,
+    jp.salary_min,
+    jp.salary_max,
+    jp.experience_required,
+    jp.education_required,
+    jp.posting_date,
+    jp.deadline_date,
+    jp.job_type,
+    c.company_id,
+    c.company_name AS company_name,
+    c.website AS company_website,
+    i.industry_name,
+    (SELECT COUNT(*) FROM applications a WHERE a.job_posting_id = jp.job_posting_id) AS application_count
+FROM 
+    job_postings jp
+JOIN 
+    companies c ON jp.company_id = c.company_id
+JOIN 
+    industries i ON c.industry_id = i.industry_id
+WHERE 
+    jp.status = 'OPEN'
+    AND jp.deadline_date > SYSDATE
+;
+--------------------------------------------------------
+--  DDL for View VW_INDUSTRY_JOB_STATS
+--------------------------------------------------------
+
+  CREATE OR REPLACE FORCE VIEW "PROJECT_ADMIN"."VW_INDUSTRY_JOB_STATS" ("INDUSTRY_ID", "INDUSTRY_NAME", "TOTAL_JOBS", "ACTIVE_JOBS", "AVG_MIN_SALARY", "AVG_MAX_SALARY", "AVG_EXPERIENCE_REQUIRED", "COMPANY_COUNT") AS 
+  SELECT 
+    i.industry_id,
+    i.industry_name,
+    COUNT(jp.job_posting_id) AS total_jobs,
+    SUM(CASE WHEN jp.status = 'OPEN' AND jp.deadline_date > SYSDATE THEN 1 ELSE 0 END) AS active_jobs,
+    AVG(jp.salary_min) AS avg_min_salary,
+    AVG(jp.salary_max) AS avg_max_salary,
+    AVG(jp.experience_required) AS avg_experience_required,
+    COUNT(DISTINCT c.company_id) AS company_count
+FROM 
+    industries i
+LEFT JOIN 
+    companies c ON i.industry_id = c.industry_id
+LEFT JOIN 
+    job_postings jp ON c.company_id = jp.company_id
+GROUP BY 
+    i.industry_id, i.industry_name
+;
+--------------------------------------------------------
+--  DDL for View VW_JOB_APPLICATIONS
+--------------------------------------------------------
+
+  CREATE OR REPLACE FORCE VIEW "PROJECT_ADMIN"."VW_JOB_APPLICATIONS" ("APPLICATION_ID", "APPLICATION_DATE", "APPLICATION_STATUS", "MATCH_PERCENTAGE", "JOB_POSTING_ID", "JOB_TITLE", "JOB_LOCATION", "COMPANY_ID", "COMPANY_NAME", "JOB_SEEKER_ID", "JOB_SEEKER_NAME", "JOB_SEEKER_EMAIL") AS 
+  SELECT 
+    a.application_id,
+    a.application_date,
+    a.status AS application_status,
+    a.match_percentage,
+    jp.job_posting_id,
+    jp.title AS job_title,
+    jp.location AS job_location,
+    c.company_id,
+    c.company_name AS company_name,
+    js.job_seeker_id,
+    js.first_name || ' ' || js.last_name AS job_seeker_name,
+    js.email AS job_seeker_email
+FROM 
+    applications a
+JOIN 
+    job_postings jp ON a.job_posting_id = jp.job_posting_id
+JOIN 
+    companies c ON jp.company_id = c.company_id
+JOIN 
+    job_seekers js ON a.job_seeker_id = js.job_seeker_id
+;
+--------------------------------------------------------
+--  DDL for View VW_JOB_POSTING_SKILLS
+--------------------------------------------------------
+
+  CREATE OR REPLACE FORCE VIEW "PROJECT_ADMIN"."VW_JOB_POSTING_SKILLS" ("JOB_POSTING_ID", "TITLE", "COMPANY_ID", "COMPANY_NAME", "REQUIRED_SKILLS") AS 
+  SELECT 
+    jp.job_posting_id,
+    jp.title,
+    jp.company_id,
+    c.company_name AS company_name,
+    LISTAGG(s.skill_name || ' (' || jps.importance_level || ')', ', ') 
+        WITHIN GROUP (ORDER BY jps.importance_level DESC, s.skill_name) AS required_skills
+FROM 
+    job_postings jp
+JOIN 
+    companies c ON jp.company_id = c.company_id
+LEFT JOIN 
+    job_posting_skills jps ON jp.job_posting_id = jps.job_posting_id
+LEFT JOIN 
+    skills s ON jps.skill_id = s.skill_id
+GROUP BY 
+    jp.job_posting_id, jp.title, jp.company_id, c.company_name
+;
+--------------------------------------------------------
+--  DDL for View VW_JOB_SEEKER_PROFILES
+--------------------------------------------------------
+
+  CREATE OR REPLACE FORCE VIEW "PROJECT_ADMIN"."VW_JOB_SEEKER_PROFILES" ("JOB_SEEKER_ID", "FIRST_NAME", "LAST_NAME", "EMAIL", "LOCATION", "EXPERIENCE_YEARS", "EDUCATION", "DESIRED_SALARY", "PREFERRED_LOCATION", "SKILLS") AS 
+  SELECT 
+    js.job_seeker_id,
+    js.first_name,
+    js.last_name,
+    js.email,
+    js.location,
+    js.experience_years,
+    js.education,
+    js.desired_salary,
+    js.preferred_location,
+    LISTAGG(s.skill_name || ' (' || jss.proficiency_level || ')', ', ') 
+        WITHIN GROUP (ORDER BY jss.proficiency_level DESC, s.skill_name) AS skills
+FROM 
+    job_seekers js
+LEFT JOIN 
+    job_seeker_skills jss ON js.job_seeker_id = jss.job_seeker_id
+LEFT JOIN 
+    skills s ON jss.skill_id = s.skill_id
+GROUP BY 
+    js.job_seeker_id, js.first_name, js.last_name, js.email, js.location,
+    js.experience_years, js.education, js.desired_salary, js.preferred_location
+;
+--------------------------------------------------------
+--  DDL for View VW_TOP_SKILLS_IN_DEMAND
+--------------------------------------------------------
+
+  CREATE OR REPLACE FORCE VIEW "PROJECT_ADMIN"."VW_TOP_SKILLS_IN_DEMAND" ("SKILL_ID", "SKILL_NAME", "JOB_COUNT", "AVG_IMPORTANCE", "COMPANY_COUNT") AS 
+  SELECT 
+    s.skill_id,
+    s.skill_name,
+    COUNT(jps.job_posting_id) AS job_count,
+    AVG(jps.importance_level) AS avg_importance,
+    COUNT(DISTINCT jp.company_id) AS company_count
+FROM 
+    skills s
+JOIN 
+    job_posting_skills jps ON s.skill_id = jps.skill_id
+JOIN 
+    job_postings jp ON jps.job_posting_id = jp.job_posting_id
+WHERE 
+    jp.status = 'OPEN'
+    AND jp.deadline_date > SYSDATE
+GROUP BY 
+    s.skill_id, s.skill_name
+ORDER BY 
+    job_count DESC, avg_importance DESC
+;
+--------------------------------------------------------
+--  DDL for Materialized View MV_JOB_MATCHES
+--------------------------------------------------------
+
+  CREATE MATERIALIZED VIEW "PROJECT_ADMIN"."MV_JOB_MATCHES" ("JOB_SEEKER_ID", "JOB_SEEKER_NAME", "JOB_SEEKER_EMAIL", "JOB_POSTING_ID", "JOB_TITLE", "COMPANY_ID", "COMPANY_NAME", "LOCATION", "DEADLINE_DATE", "MATCH_PERCENTAGE")
+  ORGANIZATION HEAP PCTFREE 10 PCTUSED 40 INITRANS 1 MAXTRANS 255 NOCOMPRESS LOGGING
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS" 
+  BUILD IMMEDIATE
+  USING INDEX 
+  REFRESH COMPLETE ON DEMAND
+  USING DEFAULT LOCAL ROLLBACK SEGMENT
+  USING ENFORCED CONSTRAINTS DISABLE QUERY REWRITE
+  AS SELECT 
+    js.job_seeker_id,
+    js.first_name || ' ' || js.last_name AS job_seeker_name,
+    js.email AS job_seeker_email,
+    jp.job_posting_id,
+    jp.title AS job_title,
+    c.company_id,
+    c.company_name AS company_name,
+    jp.location,
+    jp.deadline_date,
+    -- Simulate the match percentage calculation (simplified version for the materialized view)
+    -- In production, this will use the same algorithm as the calculate_match_percentage function
+    CASE
+        WHEN EXISTS (
+            SELECT 1 FROM job_seeker_skills jss
+            JOIN job_posting_skills jps ON jss.skill_id = jps.skill_id
+            WHERE jss.job_seeker_id = js.job_seeker_id
+            AND jps.job_posting_id = jp.job_posting_id
+        ) THEN
+            -- Calculate a similarity score based on skills match
+            COALESCE(
+                (SELECT ROUND(AVG(LEAST(jss.proficiency_level, jps.importance_level) * 20))
+                FROM job_seeker_skills jss
+                JOIN job_posting_skills jps ON jss.skill_id = jps.skill_id
+                WHERE jss.job_seeker_id = js.job_seeker_id
+                AND jps.job_posting_id = jp.job_posting_id),
+                0
+            )
+            -- Adjust for experience match (approximate)
+            + CASE WHEN js.experience_years >= jp.experience_required THEN 20 ELSE ROUND((js.experience_years / NULLIF(jp.experience_required, 0)) * 20) END
+            -- Adjust for location match (approximate)
+            + CASE WHEN js.preferred_location = jp.location THEN 15 ELSE 0 END
+            -- Adjust for education (simplified approximation)
+            + 15
+            -- Adjust for salary match (simplified approximation)
+            + 10
+        ELSE 0
+    END AS match_percentage
+FROM 
+    job_seekers js
+CROSS JOIN
+    job_postings jp
+JOIN
+    companies c ON jp.company_id = c.company_id
+WHERE 
+    jp.status = 'OPEN'
+    AND jp.deadline_date > SYSDATE
+    AND NOT EXISTS (
+        SELECT 1 FROM applications a
+        WHERE a.job_posting_id = jp.job_posting_id
+        AND a.job_seeker_id = js.job_seeker_id
+    )
+;
+
+  CREATE INDEX "PROJECT_ADMIN"."IDX_MV_JS_MATCH" ON "PROJECT_ADMIN"."MV_JOB_MATCHES" ("JOB_SEEKER_ID", "MATCH_PERCENTAGE" DESC) 
+  PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS" ;
+  CREATE INDEX "PROJECT_ADMIN"."IDX_MV_JP_MATCH" ON "PROJECT_ADMIN"."MV_JOB_MATCHES" ("JOB_POSTING_ID", "MATCH_PERCENTAGE" DESC) 
+  PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS" ;
+
+   COMMENT ON MATERIALIZED VIEW "PROJECT_ADMIN"."MV_JOB_MATCHES"  IS 'snapshot table for snapshot PROJECT_ADMIN.MV_JOB_MATCHES';
+REM INSERTING into PROJECT_ADMIN.APPLICATIONS
+SET DEFINE OFF;
+Insert into PROJECT_ADMIN.APPLICATIONS (APPLICATION_ID,JOB_POSTING_ID,JOB_SEEKER_ID,APPLICATION_DATE,STATUS,MATCH_PERCENTAGE) values (1,1,1,to_date('12-MAY-25','DD-MON-RR'),'PENDING',80);
+Insert into PROJECT_ADMIN.APPLICATIONS (APPLICATION_ID,JOB_POSTING_ID,JOB_SEEKER_ID,APPLICATION_DATE,STATUS,MATCH_PERCENTAGE) values (2,3,2,to_date('12-MAY-25','DD-MON-RR'),'PENDING',96);
+Insert into PROJECT_ADMIN.APPLICATIONS (APPLICATION_ID,JOB_POSTING_ID,JOB_SEEKER_ID,APPLICATION_DATE,STATUS,MATCH_PERCENTAGE) values (3,4,3,to_date('12-MAY-25','DD-MON-RR'),'PENDING',84);
+REM INSERTING into PROJECT_ADMIN.COMPANIES
+SET DEFINE OFF;
+Insert into PROJECT_ADMIN.COMPANIES (COMPANY_ID,COMPANY_NAME,INDUSTRY_ID,LOCATION,DESCRIPTION,WEBSITE,REGISTRATION_DATE,CONTACT_EMAIL,CONTACT_PHONE,USERNAME,PASSWORD) values (1,'TechCorp Inc.',1,'San Francisco, CA','Leading technology company specializing in software development and cloud solutions.','https://techcorp.example.com',to_date('12-MAY-25','DD-MON-RR'),'hr@techcorp.example.com','415-555-1234','techcorp','Tech@2025');
+Insert into PROJECT_ADMIN.COMPANIES (COMPANY_ID,COMPANY_NAME,INDUSTRY_ID,LOCATION,DESCRIPTION,WEBSITE,REGISTRATION_DATE,CONTACT_EMAIL,CONTACT_PHONE,USERNAME,PASSWORD) values (2,'HealthPlus',2,'Boston, MA','Healthcare provider focused on patient care and medical innovation.','https://healthplus.example.com',to_date('12-MAY-25','DD-MON-RR'),'careers@healthplus.example.com','617-555-5678','healthplus','Health@2025');
+Insert into PROJECT_ADMIN.COMPANIES (COMPANY_ID,COMPANY_NAME,INDUSTRY_ID,LOCATION,DESCRIPTION,WEBSITE,REGISTRATION_DATE,CONTACT_EMAIL,CONTACT_PHONE,USERNAME,PASSWORD) values (3,'FinTech Solutions',3,'New York, NY','Financial technology company providing innovative solutions for banking and investment.','https://fintechsolutions.example.com',to_date('12-MAY-25','DD-MON-RR'),'jobs@fintechsolutions.example.com','212-555-9012','fintech','Finance@2025');
+Insert into PROJECT_ADMIN.COMPANIES (COMPANY_ID,COMPANY_NAME,INDUSTRY_ID,LOCATION,DESCRIPTION,WEBSITE,REGISTRATION_DATE,CONTACT_EMAIL,CONTACT_PHONE,USERNAME,PASSWORD) values (4,'EduLearn',4,'Chicago, IL','Educational technology company focused on online learning platforms.','https://edulearn.example.com',to_date('12-MAY-25','DD-MON-RR'),'careers@edulearn.example.com','312-555-3456','edulearn','Edu@2025');
+Insert into PROJECT_ADMIN.COMPANIES (COMPANY_ID,COMPANY_NAME,INDUSTRY_ID,LOCATION,DESCRIPTION,WEBSITE,REGISTRATION_DATE,CONTACT_EMAIL,CONTACT_PHONE,USERNAME,PASSWORD) values (5,'ManufacturePro',5,'Detroit, MI','Manufacturing company specializing in automotive components and precision engineering.','https://manufacturepro.example.com',to_date('12-MAY-25','DD-MON-RR'),'hr@manufacturepro.example.com','313-555-7890','manufpro','Manuf@2025');
+REM INSERTING into PROJECT_ADMIN.INDUSTRIES
+SET DEFINE OFF;
+Insert into PROJECT_ADMIN.INDUSTRIES (INDUSTRY_ID,INDUSTRY_NAME) values (4,'Education');
+Insert into PROJECT_ADMIN.INDUSTRIES (INDUSTRY_ID,INDUSTRY_NAME) values (3,'Finance');
+Insert into PROJECT_ADMIN.INDUSTRIES (INDUSTRY_ID,INDUSTRY_NAME) values (2,'Healthcare');
+Insert into PROJECT_ADMIN.INDUSTRIES (INDUSTRY_ID,INDUSTRY_NAME) values (5,'Manufacturing');
+Insert into PROJECT_ADMIN.INDUSTRIES (INDUSTRY_ID,INDUSTRY_NAME) values (1,'Technology');
+REM INSERTING into PROJECT_ADMIN.JOB_POSTINGS
+SET DEFINE OFF;
+Insert into PROJECT_ADMIN.JOB_POSTINGS (JOB_POSTING_ID,COMPANY_ID,TITLE,LOCATION,SALARY_MIN,SALARY_MAX,EXPERIENCE_REQUIRED,EDUCATION_REQUIRED,POSTING_DATE,DEADLINE_DATE,STATUS,JOB_TYPE) values (1,1,'Senior Software Engineer','San Francisco, CA',120000,150000,5,'Bachelor of Science in Computer Science or related field',to_date('12-MAY-25','DD-MON-RR'),to_date('15-JUN-25','DD-MON-RR'),'OPEN','FULL_TIME');
+Insert into PROJECT_ADMIN.JOB_POSTINGS (JOB_POSTING_ID,COMPANY_ID,TITLE,LOCATION,SALARY_MIN,SALARY_MAX,EXPERIENCE_REQUIRED,EDUCATION_REQUIRED,POSTING_DATE,DEADLINE_DATE,STATUS,JOB_TYPE) values (2,1,'Machine Learning Engineer','San Francisco, CA',130000,160000,3,'Master''s Degree in Computer Science, AI, or related field',to_date('12-MAY-25','DD-MON-RR'),to_date('20-JUN-25','DD-MON-RR'),'OPEN','FULL_TIME');
+Insert into PROJECT_ADMIN.JOB_POSTINGS (JOB_POSTING_ID,COMPANY_ID,TITLE,LOCATION,SALARY_MIN,SALARY_MAX,EXPERIENCE_REQUIRED,EDUCATION_REQUIRED,POSTING_DATE,DEADLINE_DATE,STATUS,JOB_TYPE) values (3,2,'Registered Nurse','Boston, MA',75000,95000,2,'Bachelor of Science in Nursing',to_date('12-MAY-25','DD-MON-RR'),to_date('10-JUN-25','DD-MON-RR'),'OPEN','FULL_TIME');
+Insert into PROJECT_ADMIN.JOB_POSTINGS (JOB_POSTING_ID,COMPANY_ID,TITLE,LOCATION,SALARY_MIN,SALARY_MAX,EXPERIENCE_REQUIRED,EDUCATION_REQUIRED,POSTING_DATE,DEADLINE_DATE,STATUS,JOB_TYPE) values (4,3,'Financial Analyst','New York, NY',90000,110000,3,'Bachelor''s Degree in Finance or related field',to_date('12-MAY-25','DD-MON-RR'),to_date('30-JUN-25','DD-MON-RR'),'OPEN','FULL_TIME');
+Insert into PROJECT_ADMIN.JOB_POSTINGS (JOB_POSTING_ID,COMPANY_ID,TITLE,LOCATION,SALARY_MIN,SALARY_MAX,EXPERIENCE_REQUIRED,EDUCATION_REQUIRED,POSTING_DATE,DEADLINE_DATE,STATUS,JOB_TYPE) values (5,4,'Online Course Developer','Chicago, IL',65000,80000,2,'Bachelor''s Degree in Education or related field',to_date('12-MAY-25','DD-MON-RR'),to_date('15-JUL-25','DD-MON-RR'),'OPEN','FULL_TIME');
+Insert into PROJECT_ADMIN.JOB_POSTINGS (JOB_POSTING_ID,COMPANY_ID,TITLE,LOCATION,SALARY_MIN,SALARY_MAX,EXPERIENCE_REQUIRED,EDUCATION_REQUIRED,POSTING_DATE,DEADLINE_DATE,STATUS,JOB_TYPE) values (6,5,'Quality Control Engineer','Detroit, MI',80000,100000,4,'Bachelor''s Degree in Engineering or related field',to_date('12-MAY-25','DD-MON-RR'),to_date('01-JUL-25','DD-MON-RR'),'OPEN','FULL_TIME');
+REM INSERTING into PROJECT_ADMIN.JOB_POSTING_SKILLS
+SET DEFINE OFF;
+Insert into PROJECT_ADMIN.JOB_POSTING_SKILLS (JOB_POSTING_ID,SKILL_ID,IMPORTANCE_LEVEL) values (1,1,5);
+Insert into PROJECT_ADMIN.JOB_POSTING_SKILLS (JOB_POSTING_ID,SKILL_ID,IMPORTANCE_LEVEL) values (1,2,4);
+Insert into PROJECT_ADMIN.JOB_POSTING_SKILLS (JOB_POSTING_ID,SKILL_ID,IMPORTANCE_LEVEL) values (1,4,3);
+Insert into PROJECT_ADMIN.JOB_POSTING_SKILLS (JOB_POSTING_ID,SKILL_ID,IMPORTANCE_LEVEL) values (2,2,5);
+Insert into PROJECT_ADMIN.JOB_POSTING_SKILLS (JOB_POSTING_ID,SKILL_ID,IMPORTANCE_LEVEL) values (2,5,5);
+Insert into PROJECT_ADMIN.JOB_POSTING_SKILLS (JOB_POSTING_ID,SKILL_ID,IMPORTANCE_LEVEL) values (3,6,5);
+Insert into PROJECT_ADMIN.JOB_POSTING_SKILLS (JOB_POSTING_ID,SKILL_ID,IMPORTANCE_LEVEL) values (3,7,4);
+Insert into PROJECT_ADMIN.JOB_POSTING_SKILLS (JOB_POSTING_ID,SKILL_ID,IMPORTANCE_LEVEL) values (4,8,5);
+Insert into PROJECT_ADMIN.JOB_POSTING_SKILLS (JOB_POSTING_ID,SKILL_ID,IMPORTANCE_LEVEL) values (4,9,4);
+Insert into PROJECT_ADMIN.JOB_POSTING_SKILLS (JOB_POSTING_ID,SKILL_ID,IMPORTANCE_LEVEL) values (5,10,4);
+Insert into PROJECT_ADMIN.JOB_POSTING_SKILLS (JOB_POSTING_ID,SKILL_ID,IMPORTANCE_LEVEL) values (5,11,5);
+Insert into PROJECT_ADMIN.JOB_POSTING_SKILLS (JOB_POSTING_ID,SKILL_ID,IMPORTANCE_LEVEL) values (6,12,5);
+Insert into PROJECT_ADMIN.JOB_POSTING_SKILLS (JOB_POSTING_ID,SKILL_ID,IMPORTANCE_LEVEL) values (6,15,3);
+REM INSERTING into PROJECT_ADMIN.JOB_SEEKERS
+SET DEFINE OFF;
+Insert into PROJECT_ADMIN.JOB_SEEKERS (JOB_SEEKER_ID,FIRST_NAME,LAST_NAME,EMAIL,PHONE,LOCATION,EXPERIENCE_YEARS,EDUCATION,DESIRED_SALARY,PREFERRED_LOCATION,REGISTRATION_DATE,LAST_LOGIN,USERNAME,PASSWORD) values (1,'John','Smith','john.smith@example.com','415-555-1111','San Francisco, CA',5,'Bachelor of Science in Computer Science',110000,'San Francisco, CA',to_date('12-MAY-25','DD-MON-RR'),null,'johnsmith','John@2025');
+Insert into PROJECT_ADMIN.JOB_SEEKERS (JOB_SEEKER_ID,FIRST_NAME,LAST_NAME,EMAIL,PHONE,LOCATION,EXPERIENCE_YEARS,EDUCATION,DESIRED_SALARY,PREFERRED_LOCATION,REGISTRATION_DATE,LAST_LOGIN,USERNAME,PASSWORD) values (2,'Emily','Johnson','emily.johnson@example.com','617-555-2222','Boston, MA',4,'Bachelor of Science in Nursing',85000,'Boston, MA',to_date('12-MAY-25','DD-MON-RR'),null,'emilyjohnson','Emily@2025');
+Insert into PROJECT_ADMIN.JOB_SEEKERS (JOB_SEEKER_ID,FIRST_NAME,LAST_NAME,EMAIL,PHONE,LOCATION,EXPERIENCE_YEARS,EDUCATION,DESIRED_SALARY,PREFERRED_LOCATION,REGISTRATION_DATE,LAST_LOGIN,USERNAME,PASSWORD) values (3,'Michael','Williams','michael.williams@example.com','212-555-3333','New York, NY',7,'Master of Business Administration',120000,'New York, NY',to_date('12-MAY-25','DD-MON-RR'),null,'michaelwilliams','Michael@2025');
+Insert into PROJECT_ADMIN.JOB_SEEKERS (JOB_SEEKER_ID,FIRST_NAME,LAST_NAME,EMAIL,PHONE,LOCATION,EXPERIENCE_YEARS,EDUCATION,DESIRED_SALARY,PREFERRED_LOCATION,REGISTRATION_DATE,LAST_LOGIN,USERNAME,PASSWORD) values (4,'Sarah','Davis','sarah.davis@example.com','312-555-4444','Chicago, IL',6,'Master of Education',75000,'Chicago, IL',to_date('12-MAY-25','DD-MON-RR'),null,'sarahdavis','Sarah@2025');
+Insert into PROJECT_ADMIN.JOB_SEEKERS (JOB_SEEKER_ID,FIRST_NAME,LAST_NAME,EMAIL,PHONE,LOCATION,EXPERIENCE_YEARS,EDUCATION,DESIRED_SALARY,PREFERRED_LOCATION,REGISTRATION_DATE,LAST_LOGIN,USERNAME,PASSWORD) values (5,'Robert','Brown','robert.brown@example.com','313-555-5555','Detroit, MI',8,'Bachelor of Engineering',95000,'Detroit, MI',to_date('12-MAY-25','DD-MON-RR'),null,'robertbrown','Robert@2025');
+REM INSERTING into PROJECT_ADMIN.JOB_SEEKER_SKILLS
+SET DEFINE OFF;
+Insert into PROJECT_ADMIN.JOB_SEEKER_SKILLS (JOB_SEEKER_ID,SKILL_ID,PROFICIENCY_LEVEL,YEARS_EXPERIENCE) values (1,1,5,5);
+Insert into PROJECT_ADMIN.JOB_SEEKER_SKILLS (JOB_SEEKER_ID,SKILL_ID,PROFICIENCY_LEVEL,YEARS_EXPERIENCE) values (1,2,4,3);
+Insert into PROJECT_ADMIN.JOB_SEEKER_SKILLS (JOB_SEEKER_ID,SKILL_ID,PROFICIENCY_LEVEL,YEARS_EXPERIENCE) values (1,3,5,4);
+Insert into PROJECT_ADMIN.JOB_SEEKER_SKILLS (JOB_SEEKER_ID,SKILL_ID,PROFICIENCY_LEVEL,YEARS_EXPERIENCE) values (1,4,4,4);
+Insert into PROJECT_ADMIN.JOB_SEEKER_SKILLS (JOB_SEEKER_ID,SKILL_ID,PROFICIENCY_LEVEL,YEARS_EXPERIENCE) values (2,6,5,4);
+Insert into PROJECT_ADMIN.JOB_SEEKER_SKILLS (JOB_SEEKER_ID,SKILL_ID,PROFICIENCY_LEVEL,YEARS_EXPERIENCE) values (2,7,4,3);
+Insert into PROJECT_ADMIN.JOB_SEEKER_SKILLS (JOB_SEEKER_ID,SKILL_ID,PROFICIENCY_LEVEL,YEARS_EXPERIENCE) values (3,8,5,7);
+Insert into PROJECT_ADMIN.JOB_SEEKER_SKILLS (JOB_SEEKER_ID,SKILL_ID,PROFICIENCY_LEVEL,YEARS_EXPERIENCE) values (3,9,5,5);
+Insert into PROJECT_ADMIN.JOB_SEEKER_SKILLS (JOB_SEEKER_ID,SKILL_ID,PROFICIENCY_LEVEL,YEARS_EXPERIENCE) values (3,4,3,2);
+Insert into PROJECT_ADMIN.JOB_SEEKER_SKILLS (JOB_SEEKER_ID,SKILL_ID,PROFICIENCY_LEVEL,YEARS_EXPERIENCE) values (4,10,5,6);
+Insert into PROJECT_ADMIN.JOB_SEEKER_SKILLS (JOB_SEEKER_ID,SKILL_ID,PROFICIENCY_LEVEL,YEARS_EXPERIENCE) values (4,11,4,4);
+Insert into PROJECT_ADMIN.JOB_SEEKER_SKILLS (JOB_SEEKER_ID,SKILL_ID,PROFICIENCY_LEVEL,YEARS_EXPERIENCE) values (5,12,5,8);
+Insert into PROJECT_ADMIN.JOB_SEEKER_SKILLS (JOB_SEEKER_ID,SKILL_ID,PROFICIENCY_LEVEL,YEARS_EXPERIENCE) values (5,13,4,5);
+Insert into PROJECT_ADMIN.JOB_SEEKER_SKILLS (JOB_SEEKER_ID,SKILL_ID,PROFICIENCY_LEVEL,YEARS_EXPERIENCE) values (5,15,3,3);
+REM INSERTING into PROJECT_ADMIN.NOTIFICATIONS
+SET DEFINE OFF;
+Insert into PROJECT_ADMIN.NOTIFICATIONS (NOTIFICATION_ID,JOB_SEEKER_ID,JOB_POSTING_ID,NOTIFICATION_TYPE,NOTIFICATION_MESSAGE,CREATION_DATE,IS_READ) values (2,1,1,'NEW_JOB_MATCH','New job match: Senior Software Engineer at TechCorp Inc. in San Francisco, CA (Match: 80%)',to_date('12-MAY-25','DD-MON-RR'),0);
+Insert into PROJECT_ADMIN.NOTIFICATIONS (NOTIFICATION_ID,JOB_SEEKER_ID,JOB_POSTING_ID,NOTIFICATION_TYPE,NOTIFICATION_MESSAGE,CREATION_DATE,IS_READ) values (4,1,2,'NEW_JOB_MATCH','New job match: Machine Learning Engineer at TechCorp Inc. in San Francisco, CA (Match: 61%)',to_date('12-MAY-25','DD-MON-RR'),0);
+Insert into PROJECT_ADMIN.NOTIFICATIONS (NOTIFICATION_ID,JOB_SEEKER_ID,JOB_POSTING_ID,NOTIFICATION_TYPE,NOTIFICATION_MESSAGE,CREATION_DATE,IS_READ) values (6,2,3,'NEW_JOB_MATCH','New job match: Registered Nurse at HealthPlus in Boston, MA (Match: 96%)',to_date('12-MAY-25','DD-MON-RR'),0);
+Insert into PROJECT_ADMIN.NOTIFICATIONS (NOTIFICATION_ID,JOB_SEEKER_ID,JOB_POSTING_ID,NOTIFICATION_TYPE,NOTIFICATION_MESSAGE,CREATION_DATE,IS_READ) values (8,3,4,'NEW_JOB_MATCH','New job match: Financial Analyst at FinTech Solutions in New York, NY (Match: 84%)',to_date('12-MAY-25','DD-MON-RR'),0);
+Insert into PROJECT_ADMIN.NOTIFICATIONS (NOTIFICATION_ID,JOB_SEEKER_ID,JOB_POSTING_ID,NOTIFICATION_TYPE,NOTIFICATION_MESSAGE,CREATION_DATE,IS_READ) values (10,4,5,'NEW_JOB_MATCH','New job match: Online Course Developer at EduLearn in Chicago, IL (Match: 81%)',to_date('12-MAY-25','DD-MON-RR'),0);
+Insert into PROJECT_ADMIN.NOTIFICATIONS (NOTIFICATION_ID,JOB_SEEKER_ID,JOB_POSTING_ID,NOTIFICATION_TYPE,NOTIFICATION_MESSAGE,CREATION_DATE,IS_READ) values (12,5,6,'NEW_JOB_MATCH','New job match: Quality Control Engineer at ManufacturePro in Detroit, MI (Match: 79%)',to_date('12-MAY-25','DD-MON-RR'),0);
+REM INSERTING into PROJECT_ADMIN.REPORT_VIEWS
+SET DEFINE OFF;
+REM INSERTING into PROJECT_ADMIN.SKILLS
+SET DEFINE OFF;
+Insert into PROJECT_ADMIN.SKILLS (SKILL_ID,SKILL_NAME) values (13,'CAD Design');
+Insert into PROJECT_ADMIN.SKILLS (SKILL_ID,SKILL_NAME) values (11,'Curriculum Development');
+Insert into PROJECT_ADMIN.SKILLS (SKILL_ID,SKILL_NAME) values (8,'Financial Analysis');
+Insert into PROJECT_ADMIN.SKILLS (SKILL_ID,SKILL_NAME) values (1,'Java');
+Insert into PROJECT_ADMIN.SKILLS (SKILL_ID,SKILL_NAME) values (3,'JavaScript');
+Insert into PROJECT_ADMIN.SKILLS (SKILL_ID,SKILL_NAME) values (5,'Machine Learning');
+Insert into PROJECT_ADMIN.SKILLS (SKILL_ID,SKILL_NAME) values (7,'Medical Records');
+Insert into PROJECT_ADMIN.SKILLS (SKILL_ID,SKILL_NAME) values (6,'Patient Care');
+Insert into PROJECT_ADMIN.SKILLS (SKILL_ID,SKILL_NAME) values (15,'Project Management');
+Insert into PROJECT_ADMIN.SKILLS (SKILL_ID,SKILL_NAME) values (2,'Python');
+Insert into PROJECT_ADMIN.SKILLS (SKILL_ID,SKILL_NAME) values (12,'Quality Control');
+Insert into PROJECT_ADMIN.SKILLS (SKILL_ID,SKILL_NAME) values (9,'Risk Management');
+Insert into PROJECT_ADMIN.SKILLS (SKILL_ID,SKILL_NAME) values (4,'SQL');
+Insert into PROJECT_ADMIN.SKILLS (SKILL_ID,SKILL_NAME) values (14,'Supply Chain Management');
+Insert into PROJECT_ADMIN.SKILLS (SKILL_ID,SKILL_NAME) values (10,'Teaching');
+--------------------------------------------------------
+--  DDL for Index IDX_APPLICATIONS_DATE
+--------------------------------------------------------
+
+  CREATE INDEX "PROJECT_ADMIN"."IDX_APPLICATIONS_DATE" ON "PROJECT_ADMIN"."APPLICATIONS" ("APPLICATION_DATE") 
+  PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS" ;
+--------------------------------------------------------
+--  DDL for Index IDX_APPLICATIONS_JOB_POSTING
+--------------------------------------------------------
+
+  CREATE INDEX "PROJECT_ADMIN"."IDX_APPLICATIONS_JOB_POSTING" ON "PROJECT_ADMIN"."APPLICATIONS" ("JOB_POSTING_ID") 
+  PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS" ;
+--------------------------------------------------------
+--  DDL for Index IDX_APPLICATIONS_JOB_SEEKER
+--------------------------------------------------------
+
+  CREATE INDEX "PROJECT_ADMIN"."IDX_APPLICATIONS_JOB_SEEKER" ON "PROJECT_ADMIN"."APPLICATIONS" ("JOB_SEEKER_ID") 
+  PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS" ;
+--------------------------------------------------------
+--  DDL for Index IDX_APPLICATIONS_MATCH
+--------------------------------------------------------
+
+  CREATE INDEX "PROJECT_ADMIN"."IDX_APPLICATIONS_MATCH" ON "PROJECT_ADMIN"."APPLICATIONS" ("MATCH_PERCENTAGE") 
+  PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS" ;
+--------------------------------------------------------
+--  DDL for Index IDX_APPLICATIONS_STATUS
+--------------------------------------------------------
+
+  CREATE INDEX "PROJECT_ADMIN"."IDX_APPLICATIONS_STATUS" ON "PROJECT_ADMIN"."APPLICATIONS" ("STATUS") 
+  PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS" ;
+--------------------------------------------------------
+--  DDL for Index IDX_COMPANIES_INDUSTRY
+--------------------------------------------------------
+
+  CREATE INDEX "PROJECT_ADMIN"."IDX_COMPANIES_INDUSTRY" ON "PROJECT_ADMIN"."COMPANIES" ("INDUSTRY_ID") 
+  PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS" ;
+--------------------------------------------------------
+--  DDL for Index IDX_COMPANIES_LOCATION
+--------------------------------------------------------
+
+  CREATE INDEX "PROJECT_ADMIN"."IDX_COMPANIES_LOCATION" ON "PROJECT_ADMIN"."COMPANIES" ("LOCATION") 
+  PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS" ;
+--------------------------------------------------------
+--  DDL for Index IDX_JOB_POSTINGS_COMPANY
+--------------------------------------------------------
+
+  CREATE INDEX "PROJECT_ADMIN"."IDX_JOB_POSTINGS_COMPANY" ON "PROJECT_ADMIN"."JOB_POSTINGS" ("COMPANY_ID") 
+  PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS" ;
+--------------------------------------------------------
+--  DDL for Index IDX_JOB_POSTINGS_DEADLINE
+--------------------------------------------------------
+
+  CREATE INDEX "PROJECT_ADMIN"."IDX_JOB_POSTINGS_DEADLINE" ON "PROJECT_ADMIN"."JOB_POSTINGS" ("DEADLINE_DATE") 
+  PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS" ;
+--------------------------------------------------------
+--  DDL for Index IDX_JOB_POSTINGS_EXPERIENCE
+--------------------------------------------------------
+
+  CREATE INDEX "PROJECT_ADMIN"."IDX_JOB_POSTINGS_EXPERIENCE" ON "PROJECT_ADMIN"."JOB_POSTINGS" ("EXPERIENCE_REQUIRED") 
+  PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS" ;
+--------------------------------------------------------
+--  DDL for Index IDX_JOB_POSTINGS_LOCATION
+--------------------------------------------------------
+
+  CREATE INDEX "PROJECT_ADMIN"."IDX_JOB_POSTINGS_LOCATION" ON "PROJECT_ADMIN"."JOB_POSTINGS" ("LOCATION") 
+  PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS" ;
+--------------------------------------------------------
+--  DDL for Index IDX_JOB_POSTINGS_SALARY
+--------------------------------------------------------
+
+  CREATE INDEX "PROJECT_ADMIN"."IDX_JOB_POSTINGS_SALARY" ON "PROJECT_ADMIN"."JOB_POSTINGS" ("SALARY_MIN", "SALARY_MAX") 
+  PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS" ;
+--------------------------------------------------------
+--  DDL for Index IDX_JOB_POSTINGS_STATUS
+--------------------------------------------------------
+
+  CREATE INDEX "PROJECT_ADMIN"."IDX_JOB_POSTINGS_STATUS" ON "PROJECT_ADMIN"."JOB_POSTINGS" ("STATUS") 
+  PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS" ;
+--------------------------------------------------------
+--  DDL for Index IDX_JOB_POSTING_SKILLS_SKILL
+--------------------------------------------------------
+
+  CREATE INDEX "PROJECT_ADMIN"."IDX_JOB_POSTING_SKILLS_SKILL" ON "PROJECT_ADMIN"."JOB_POSTING_SKILLS" ("SKILL_ID") 
+  PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS" ;
+--------------------------------------------------------
+--  DDL for Index IDX_JOB_SEEKERS_EXPERIENCE
+--------------------------------------------------------
+
+  CREATE INDEX "PROJECT_ADMIN"."IDX_JOB_SEEKERS_EXPERIENCE" ON "PROJECT_ADMIN"."JOB_SEEKERS" ("EXPERIENCE_YEARS") 
+  PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS" ;
+--------------------------------------------------------
+--  DDL for Index IDX_JOB_SEEKERS_LOCATION
+--------------------------------------------------------
+
+  CREATE INDEX "PROJECT_ADMIN"."IDX_JOB_SEEKERS_LOCATION" ON "PROJECT_ADMIN"."JOB_SEEKERS" ("LOCATION") 
+  PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS" ;
+--------------------------------------------------------
+--  DDL for Index IDX_JOB_SEEKER_SKILLS_SKILL
+--------------------------------------------------------
+
+  CREATE INDEX "PROJECT_ADMIN"."IDX_JOB_SEEKER_SKILLS_SKILL" ON "PROJECT_ADMIN"."JOB_SEEKER_SKILLS" ("SKILL_ID") 
+  PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS" ;
+--------------------------------------------------------
+--  DDL for Index IDX_JS_PREFERRED_LOC
+--------------------------------------------------------
+
+  CREATE INDEX "PROJECT_ADMIN"."IDX_JS_PREFERRED_LOC" ON "PROJECT_ADMIN"."JOB_SEEKERS" ("PREFERRED_LOCATION") 
+  PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS" ;
+--------------------------------------------------------
+--  DDL for Index IDX_MV_JP_MATCH
+--------------------------------------------------------
+
+  CREATE INDEX "PROJECT_ADMIN"."IDX_MV_JP_MATCH" ON "PROJECT_ADMIN"."MV_JOB_MATCHES" ("JOB_POSTING_ID", "MATCH_PERCENTAGE" DESC) 
+  PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS" ;
+--------------------------------------------------------
+--  DDL for Index IDX_MV_JS_MATCH
+--------------------------------------------------------
+
+  CREATE INDEX "PROJECT_ADMIN"."IDX_MV_JS_MATCH" ON "PROJECT_ADMIN"."MV_JOB_MATCHES" ("JOB_SEEKER_ID", "MATCH_PERCENTAGE" DESC) 
+  PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS" ;
+--------------------------------------------------------
+--  DDL for Index IDX_NOTIFICATIONS_DATE
+--------------------------------------------------------
+
+  CREATE INDEX "PROJECT_ADMIN"."IDX_NOTIFICATIONS_DATE" ON "PROJECT_ADMIN"."NOTIFICATIONS" ("CREATION_DATE") 
+  PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS" ;
+--------------------------------------------------------
+--  DDL for Index IDX_NOTIFICATIONS_IS_READ
+--------------------------------------------------------
+
+  CREATE INDEX "PROJECT_ADMIN"."IDX_NOTIFICATIONS_IS_READ" ON "PROJECT_ADMIN"."NOTIFICATIONS" ("JOB_SEEKER_ID", "IS_READ") 
+  PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS" ;
+--------------------------------------------------------
+--  DDL for Index IDX_NOTIFICATIONS_JOB_SEEKER
+--------------------------------------------------------
+
+  CREATE INDEX "PROJECT_ADMIN"."IDX_NOTIFICATIONS_JOB_SEEKER" ON "PROJECT_ADMIN"."NOTIFICATIONS" ("JOB_SEEKER_ID") 
+  PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS" ;
+--------------------------------------------------------
+--  DDL for Index SYS_C008988
+--------------------------------------------------------
+
+  CREATE UNIQUE INDEX "PROJECT_ADMIN"."SYS_C008988" ON "PROJECT_ADMIN"."INDUSTRIES" ("INDUSTRY_ID") 
+  PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS" ;
+--------------------------------------------------------
+--  DDL for Index SYS_C008989
+--------------------------------------------------------
+
+  CREATE UNIQUE INDEX "PROJECT_ADMIN"."SYS_C008989" ON "PROJECT_ADMIN"."INDUSTRIES" ("INDUSTRY_NAME") 
+  PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS" ;
+--------------------------------------------------------
+--  DDL for Index SYS_C008994
+--------------------------------------------------------
+
+  CREATE UNIQUE INDEX "PROJECT_ADMIN"."SYS_C008994" ON "PROJECT_ADMIN"."COMPANIES" ("COMPANY_ID") 
+  PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS" ;
+--------------------------------------------------------
+--  DDL for Index SYS_C008995
+--------------------------------------------------------
+
+  CREATE UNIQUE INDEX "PROJECT_ADMIN"."SYS_C008995" ON "PROJECT_ADMIN"."COMPANIES" ("USERNAME") 
+  PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS" ;
+--------------------------------------------------------
+--  DDL for Index SYS_C008998
+--------------------------------------------------------
+
+  CREATE UNIQUE INDEX "PROJECT_ADMIN"."SYS_C008998" ON "PROJECT_ADMIN"."SKILLS" ("SKILL_ID") 
+  PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS" ;
+--------------------------------------------------------
+--  DDL for Index SYS_C008999
+--------------------------------------------------------
+
+  CREATE UNIQUE INDEX "PROJECT_ADMIN"."SYS_C008999" ON "PROJECT_ADMIN"."SKILLS" ("SKILL_NAME") 
+  PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS" ;
+--------------------------------------------------------
+--  DDL for Index SYS_C009005
+--------------------------------------------------------
+
+  CREATE UNIQUE INDEX "PROJECT_ADMIN"."SYS_C009005" ON "PROJECT_ADMIN"."JOB_SEEKERS" ("JOB_SEEKER_ID") 
+  PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS" ;
+--------------------------------------------------------
+--  DDL for Index SYS_C009006
+--------------------------------------------------------
+
+  CREATE UNIQUE INDEX "PROJECT_ADMIN"."SYS_C009006" ON "PROJECT_ADMIN"."JOB_SEEKERS" ("EMAIL") 
+  PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS" ;
+--------------------------------------------------------
+--  DDL for Index SYS_C009007
+--------------------------------------------------------
+
+  CREATE UNIQUE INDEX "PROJECT_ADMIN"."SYS_C009007" ON "PROJECT_ADMIN"."JOB_SEEKERS" ("USERNAME") 
+  PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS" ;
+--------------------------------------------------------
+--  DDL for Index SYS_C009011
+--------------------------------------------------------
+
+  CREATE UNIQUE INDEX "PROJECT_ADMIN"."SYS_C009011" ON "PROJECT_ADMIN"."JOB_POSTINGS" ("JOB_POSTING_ID") 
+  PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS" ;
+--------------------------------------------------------
+--  DDL for Index SYS_C009014
+--------------------------------------------------------
+
+  CREATE UNIQUE INDEX "PROJECT_ADMIN"."SYS_C009014" ON "PROJECT_ADMIN"."APPLICATIONS" ("APPLICATION_ID") 
+  PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS" ;
+--------------------------------------------------------
+--  DDL for Index SYS_C009019
+--------------------------------------------------------
+
+  CREATE UNIQUE INDEX "PROJECT_ADMIN"."SYS_C009019" ON "PROJECT_ADMIN"."JOB_SEEKER_SKILLS" ("JOB_SEEKER_ID", "SKILL_ID") 
+  PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS" ;
+--------------------------------------------------------
+--  DDL for Index SYS_C009023
+--------------------------------------------------------
+
+  CREATE UNIQUE INDEX "PROJECT_ADMIN"."SYS_C009023" ON "PROJECT_ADMIN"."JOB_POSTING_SKILLS" ("JOB_POSTING_ID", "SKILL_ID") 
+  PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS" ;
+--------------------------------------------------------
+--  DDL for Index SYS_C009028
+--------------------------------------------------------
+
+  CREATE UNIQUE INDEX "PROJECT_ADMIN"."SYS_C009028" ON "PROJECT_ADMIN"."NOTIFICATIONS" ("NOTIFICATION_ID") 
+  PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS" ;
+--------------------------------------------------------
+--  DDL for Index SYS_C009032
+--------------------------------------------------------
+
+  CREATE UNIQUE INDEX "PROJECT_ADMIN"."SYS_C009032" ON "PROJECT_ADMIN"."REPORT_VIEWS" ("REPORT_ID") 
+  PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS" ;
+--------------------------------------------------------
+--  DDL for Index UNIQUE_APPLICATION
+--------------------------------------------------------
+
+  CREATE UNIQUE INDEX "PROJECT_ADMIN"."UNIQUE_APPLICATION" ON "PROJECT_ADMIN"."APPLICATIONS" ("JOB_POSTING_ID", "JOB_SEEKER_ID") 
+  PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS" ;
+--------------------------------------------------------
+--  DDL for Trigger APPLICATION_ID_TRIGGER
+--------------------------------------------------------
+
+  CREATE OR REPLACE TRIGGER "PROJECT_ADMIN"."APPLICATION_ID_TRIGGER" 
+BEFORE INSERT ON applications
+FOR EACH ROW
+BEGIN
+    SELECT application_id_seq.NEXTVAL INTO :NEW.application_id FROM dual;
+END;
+
+/
+ALTER TRIGGER "PROJECT_ADMIN"."APPLICATION_ID_TRIGGER" ENABLE;
+--------------------------------------------------------
+--  DDL for Trigger COMPANY_ID_TRIGGER
+--------------------------------------------------------
+
+  CREATE OR REPLACE TRIGGER "PROJECT_ADMIN"."COMPANY_ID_TRIGGER" 
+BEFORE INSERT ON companies
+FOR EACH ROW
+BEGIN
+    SELECT company_id_seq.NEXTVAL INTO :NEW.company_id FROM dual;
+END;
+
+/
+ALTER TRIGGER "PROJECT_ADMIN"."COMPANY_ID_TRIGGER" ENABLE;
+--------------------------------------------------------
+--  DDL for Trigger INDUSTRY_ID_TRIGGER
+--------------------------------------------------------
+
+  CREATE OR REPLACE TRIGGER "PROJECT_ADMIN"."INDUSTRY_ID_TRIGGER" 
+BEFORE INSERT ON industries
+FOR EACH ROW
+BEGIN
+    SELECT industry_id_seq.NEXTVAL INTO :NEW.industry_id FROM dual;
+END;
+
+/
+ALTER TRIGGER "PROJECT_ADMIN"."INDUSTRY_ID_TRIGGER" ENABLE;
+--------------------------------------------------------
+--  DDL for Trigger JOB_NOTIFY_TRG
+--------------------------------------------------------
+
+  CREATE OR REPLACE TRIGGER "PROJECT_ADMIN"."JOB_NOTIFY_TRG" 
+AFTER INSERT ON job_postings
+FOR EACH ROW
+BEGIN
+    -- Call the procedure to create notifications for this job
+    create_job_match_notifications(:NEW.job_posting_id);
+EXCEPTION
+    WHEN OTHERS THEN
+        -- Log error but don't fail the job insert
+        DBMS_OUTPUT.PUT_LINE('Error in job notification trigger: ' || SQLERRM);
+END job_notify_trg;
+
+/
+ALTER TRIGGER "PROJECT_ADMIN"."JOB_NOTIFY_TRG" ENABLE;
+--------------------------------------------------------
+--  DDL for Trigger JOB_POSTING_ID_TRIGGER
+--------------------------------------------------------
+
+  CREATE OR REPLACE TRIGGER "PROJECT_ADMIN"."JOB_POSTING_ID_TRIGGER" 
+BEFORE INSERT ON job_postings
+FOR EACH ROW
+BEGIN
+    SELECT job_posting_id_seq.NEXTVAL INTO :NEW.job_posting_id FROM dual;
+END;
+
+/
+ALTER TRIGGER "PROJECT_ADMIN"."JOB_POSTING_ID_TRIGGER" ENABLE;
+--------------------------------------------------------
+--  DDL for Trigger JOB_SEEKER_ID_TRIGGER
+--------------------------------------------------------
+
+  CREATE OR REPLACE TRIGGER "PROJECT_ADMIN"."JOB_SEEKER_ID_TRIGGER" 
+BEFORE INSERT ON job_seekers
+FOR EACH ROW
+BEGIN
+    SELECT job_seeker_id_seq.NEXTVAL INTO :NEW.job_seeker_id FROM dual;
+END;
+
+/
+ALTER TRIGGER "PROJECT_ADMIN"."JOB_SEEKER_ID_TRIGGER" ENABLE;
+--------------------------------------------------------
+--  DDL for Trigger NOTIFICATION_ID_TRG
+--------------------------------------------------------
+
+  CREATE OR REPLACE TRIGGER "PROJECT_ADMIN"."NOTIFICATION_ID_TRG" 
+BEFORE INSERT ON notifications
+FOR EACH ROW
+BEGIN
+    SELECT notification_id_seq.NEXTVAL INTO :NEW.notification_id FROM dual;
+END;
+
+/
+ALTER TRIGGER "PROJECT_ADMIN"."NOTIFICATION_ID_TRG" ENABLE;
+--------------------------------------------------------
+--  DDL for Trigger NOTIFICATION_ID_TRIGGER
+--------------------------------------------------------
+
+  CREATE OR REPLACE TRIGGER "PROJECT_ADMIN"."NOTIFICATION_ID_TRIGGER" 
+BEFORE INSERT ON notifications
+FOR EACH ROW
+BEGIN
+    SELECT notification_id_seq.NEXTVAL INTO :NEW.notification_id FROM dual;
+END;
+
+/
+ALTER TRIGGER "PROJECT_ADMIN"."NOTIFICATION_ID_TRIGGER" ENABLE;
+--------------------------------------------------------
+--  DDL for Trigger PREVENT_LATE_APPLICATIONS
+--------------------------------------------------------
+
+  CREATE OR REPLACE TRIGGER "PROJECT_ADMIN"."PREVENT_LATE_APPLICATIONS" 
+BEFORE INSERT ON applications
+FOR EACH ROW
+DECLARE
+    v_deadline DATE;
+BEGIN
+    SELECT deadline_date INTO v_deadline 
+    FROM job_postings 
+    WHERE job_posting_id = :NEW.job_posting_id;
+
+    IF v_deadline < SYSDATE THEN
+        RAISE_APPLICATION_ERROR(-20001, 'Cannot apply after the job deadline has passed.');
+    END IF;
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        RAISE_APPLICATION_ERROR(-20002, 'Job posting not found.');
+END;
+
+/
+ALTER TRIGGER "PROJECT_ADMIN"."PREVENT_LATE_APPLICATIONS" ENABLE;
+--------------------------------------------------------
+--  DDL for Trigger REPORT_ID_TRG
+--------------------------------------------------------
+
+  CREATE OR REPLACE TRIGGER "PROJECT_ADMIN"."REPORT_ID_TRG" 
+BEFORE INSERT ON report_views
+FOR EACH ROW
+BEGIN
+    SELECT report_id_seq.NEXTVAL INTO :NEW.report_id FROM dual;
+END;
+
+/
+ALTER TRIGGER "PROJECT_ADMIN"."REPORT_ID_TRG" ENABLE;
+--------------------------------------------------------
+--  DDL for Trigger REPORT_ID_TRIGGER
+--------------------------------------------------------
+
+  CREATE OR REPLACE TRIGGER "PROJECT_ADMIN"."REPORT_ID_TRIGGER" 
+BEFORE INSERT ON report_views
+FOR EACH ROW
+BEGIN
+    SELECT report_id_seq.NEXTVAL INTO :NEW.report_id FROM dual;
+END;
+
+/
+ALTER TRIGGER "PROJECT_ADMIN"."REPORT_ID_TRIGGER" ENABLE;
+--------------------------------------------------------
+--  DDL for Trigger SKILL_ID_TRIGGER
+--------------------------------------------------------
+
+  CREATE OR REPLACE TRIGGER "PROJECT_ADMIN"."SKILL_ID_TRIGGER" 
+BEFORE INSERT ON skills
+FOR EACH ROW
+BEGIN
+    SELECT skill_id_seq.NEXTVAL INTO :NEW.skill_id FROM dual;
+END;
+
+/
+ALTER TRIGGER "PROJECT_ADMIN"."SKILL_ID_TRIGGER" ENABLE;
+--------------------------------------------------------
+--  DDL for Trigger UPDATE_JOB_STATUS_ON_DEADLINE
+--------------------------------------------------------
+
+  CREATE OR REPLACE TRIGGER "PROJECT_ADMIN"."UPDATE_JOB_STATUS_ON_DEADLINE" 
+BEFORE UPDATE OR INSERT ON job_postings
+FOR EACH ROW
+BEGIN
+    IF :NEW.deadline_date < SYSDATE AND :NEW.status = 'OPEN' THEN
+        :NEW.status := 'CLOSED';
+    END IF;
+END;
+
+/
+ALTER TRIGGER "PROJECT_ADMIN"."UPDATE_JOB_STATUS_ON_DEADLINE" ENABLE;
+--------------------------------------------------------
+--  DDL for Procedure APPLY_FOR_POSITION
+--------------------------------------------------------
+set define off;
+
+  CREATE OR REPLACE PROCEDURE "PROJECT_ADMIN"."APPLY_FOR_POSITION" (
+    p_job_seeker_id NUMBER,
+    p_job_posting_id NUMBER,
+    p_cover_letter CLOB
+) AS
+    v_deadline DATE;
+    v_status VARCHAR2(20);
+    v_match_percentage NUMBER;
+BEGIN
+    -- Check if the job posting exists and is open
+    SELECT deadline_date, status INTO v_deadline, v_status
+    FROM job_postings
+    WHERE job_posting_id = p_job_posting_id;
+
+    IF v_deadline < SYSDATE THEN
+        RAISE_APPLICATION_ERROR(-20005, 'Application deadline has passed');
+    END IF;
+
+    IF v_status != 'OPEN' THEN
+        RAISE_APPLICATION_ERROR(-20006, 'This job is not open for applications');
+    END IF;
+
+    -- Calculate match percentage for this application
+    v_match_percentage := calculate_match_percentage(p_job_seeker_id, p_job_posting_id);
+
+    -- Submit the application
+    INSERT INTO applications (
+        job_posting_id, job_seeker_id, cover_letter, status, match_percentage
+    ) VALUES (
+        p_job_posting_id, p_job_seeker_id, p_cover_letter, 'PENDING', v_match_percentage
+    );
+
+    COMMIT;
+EXCEPTION
+    WHEN DUP_VAL_ON_INDEX THEN
+        RAISE_APPLICATION_ERROR(-20006, 'You have already applied for this job');
+    WHEN NO_DATA_FOUND THEN
+        RAISE_APPLICATION_ERROR(-20007, 'Job posting not found');
+    WHEN OTHERS THEN
+        ROLLBACK;
+        RAISE;
+END apply_for_position;
+
+/
+--------------------------------------------------------
+--  DDL for Procedure CREATE_JOB_MATCH_NOTIFICATIONS
+--------------------------------------------------------
+set define off;
+
+  CREATE OR REPLACE PROCEDURE "PROJECT_ADMIN"."CREATE_JOB_MATCH_NOTIFICATIONS" (
+    p_job_posting_id NUMBER
+) AS
+    v_job_title VARCHAR2(100);
+    v_company_name VARCHAR2(100);
+    v_location VARCHAR2(100);
+
+    -- Cursor to find job seekers with high match percentage
+    CURSOR c_matching_seekers IS
+        SELECT 
+            js.job_seeker_id,
+            js.first_name,
+            js.last_name,
+            calculate_match_percentage(js.job_seeker_id, p_job_posting_id) as match_percentage
+        FROM job_seekers js
+        WHERE calculate_match_percentage(js.job_seeker_id, p_job_posting_id) >= 50;
+        -- Removed the condition that excluded job seekers who already applied
+        -- We want all qualifying job seekers to get notifications
+BEGIN
+    -- Get job details
+    SELECT jp.title, c.company_name, jp.location
+    INTO v_job_title, v_company_name, v_location
+    FROM job_postings jp
+    JOIN companies c ON jp.company_id = c.company_id
+    WHERE jp.job_posting_id = p_job_posting_id;
+
+    -- Create notifications for matching job seekers
+    FOR seeker_rec IN c_matching_seekers LOOP
+        INSERT INTO notifications (
+            job_seeker_id,
+            job_posting_id,
+            notification_type,
+            notification_message
+        ) VALUES (
+            seeker_rec.job_seeker_id,
+            p_job_posting_id,
+            'NEW_JOB_MATCH',
+            'New job match: ' || v_job_title || ' at ' || v_company_name || 
+            ' in ' || v_location || ' (Match: ' || seeker_rec.match_percentage || '%)'
+        );
+    END LOOP;
+
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        NULL; -- Job posting not found
+    WHEN OTHERS THEN
+        RAISE;
+END create_job_match_notifications;
+
+/
+--------------------------------------------------------
+--  DDL for Procedure GET_JOB_RECOMMENDATIONS
+--------------------------------------------------------
+set define off;
+
+  CREATE OR REPLACE PROCEDURE "PROJECT_ADMIN"."GET_JOB_RECOMMENDATIONS" (
+    p_job_seeker_id NUMBER,
+    p_min_match_percentage NUMBER DEFAULT 60
+) AS
+    CURSOR job_cursor IS
+        SELECT jp.job_posting_id, jp.title, jp.location, jp.company_id,
+               c.company_name, jp.salary_min, jp.salary_max,
+               jp.posting_date, jp.deadline_date, jp.job_type,
+               calculate_match_percentage(p_job_seeker_id, jp.job_posting_id) AS match_percentage
+        FROM job_postings jp
+        JOIN companies c ON jp.company_id = c.company_id
+        WHERE jp.status = 'OPEN'
+        AND jp.deadline_date > SYSDATE
+        AND calculate_match_percentage(p_job_seeker_id, jp.job_posting_id) >= p_min_match_percentage
+        ORDER BY match_percentage DESC;
+
+    v_job_posting_id job_postings.job_posting_id%TYPE;
+    v_title job_postings.title%TYPE;
+    v_location job_postings.location%TYPE;
+    v_company_id companies.company_id%TYPE;
+    v_company_name companies.company_name%TYPE;
+    v_salary_min job_postings.salary_min%TYPE;
+    v_salary_max job_postings.salary_max%TYPE;
+    v_posting_date job_postings.posting_date%TYPE;
+    v_deadline_date job_postings.deadline_date%TYPE;
+    v_job_type job_postings.job_type%TYPE;
+    v_match_percentage NUMBER;
+    v_count NUMBER := 0;
+    v_job_seeker_exists NUMBER;
+BEGIN
+    -- Check if the job seeker exists
+    SELECT COUNT(*) INTO v_job_seeker_exists
+    FROM job_seekers
+    WHERE job_seeker_id = p_job_seeker_id;
+
+    IF v_job_seeker_exists = 0 THEN
+        RAISE_APPLICATION_ERROR(-20013, 'Job seeker does not exist');
+    END IF;
+
+    -- Print header
+    DBMS_OUTPUT.PUT_LINE('Job Recommendations for Job Seeker ID: ' || p_job_seeker_id);
+    DBMS_OUTPUT.PUT_LINE('----------------------------------------------------');
+    DBMS_OUTPUT.PUT_LINE('ID | Title | Company | Location | Salary Range | Match %');
+    DBMS_OUTPUT.PUT_LINE('----------------------------------------------------');
+
+    -- Fetch and display matching jobs
+    OPEN job_cursor;
+    LOOP
+        FETCH job_cursor INTO 
+            v_job_posting_id, v_title, v_location, v_company_id, 
+            v_company_name, v_salary_min, v_salary_max, 
+            v_posting_date, v_deadline_date, v_job_type, v_match_percentage;
+
+        EXIT WHEN job_cursor%NOTFOUND;
+
+        v_count := v_count + 1;
+
+        -- Print job information
+        DBMS_OUTPUT.PUT_LINE(
+            v_job_posting_id || ' | ' ||
+            v_title || ' | ' ||
+            v_company_name || ' | ' ||
+            v_location || ' | ' ||
+            v_salary_min || '-' || v_salary_max || ' | ' ||
+            v_match_percentage || '%'
+        );
+
+        -- Create a notification for this recommendation if it doesn't exist
+        INSERT INTO notifications (
+            job_seeker_id, notification_type, creation_date, notification_message, is_read, job_posting_id
+        )
+        SELECT p_job_seeker_id, 'RECOMMENDATION', SYSDATE, 
+               'New job recommendation: ' || v_title || ' at ' || v_company_name,
+               0, v_job_posting_id
+        FROM dual
+        WHERE NOT EXISTS (
+            SELECT 1 FROM notifications 
+            WHERE job_seeker_id = p_job_seeker_id 
+            AND job_posting_id = v_job_posting_id
+            AND notification_type = 'RECOMMENDATION'
+        );
+    END LOOP;
+
+    CLOSE job_cursor;
+
+    -- No recommendations found
+    IF v_count = 0 THEN
+        DBMS_OUTPUT.PUT_LINE('No job recommendations found that match your profile.');
+    ELSE
+        DBMS_OUTPUT.PUT_LINE('----------------------------------------------------');
+        DBMS_OUTPUT.PUT_LINE('Total recommendations: ' || v_count);
+    END IF;
+
+EXCEPTION
+    WHEN OTHERS THEN
+        IF job_cursor%ISOPEN THEN
+            CLOSE job_cursor;
+        END IF;
+        RAISE_APPLICATION_ERROR(-20014, 'Error generating job recommendations: ' || SQLERRM);
+END get_job_recommendations;
+
+/
+--------------------------------------------------------
+--  DDL for Procedure MARK_NOTIFICATION_AS_READ
+--------------------------------------------------------
+set define off;
+
+  CREATE OR REPLACE PROCEDURE "PROJECT_ADMIN"."MARK_NOTIFICATION_AS_READ" (
+    p_notification_id NUMBER
+) AS
+BEGIN
+    UPDATE notifications
+    SET is_read = 1
+    WHERE notification_id = p_notification_id;
+
+    COMMIT;
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        RAISE_APPLICATION_ERROR(-20011, 'Notification not found');
+    WHEN OTHERS THEN
+        RAISE;
+END mark_notification_as_read;
+
+/
+--------------------------------------------------------
+--  DDL for Procedure POST_JOB_VACANCY
+--------------------------------------------------------
+set define off;
+
+  CREATE OR REPLACE PROCEDURE "PROJECT_ADMIN"."POST_JOB_VACANCY" (
+    p_company_id NUMBER,
+    p_title VARCHAR2,
+    p_description CLOB,
+    p_location VARCHAR2,
+    p_salary_min NUMBER,
+    p_salary_max NUMBER,
+    p_experience_required NUMBER,
+    p_education_required VARCHAR2,
+    p_deadline_date DATE,
+    p_job_type VARCHAR2,
+    p_skills SYS.ODCIVARCHAR2LIST,
+    p_importance_levels SYS.ODCINUMBERLIST
+) AS
+    v_job_posting_id NUMBER;
+    v_skill_id NUMBER;
+    v_skill_count NUMBER;
+    v_company_exists NUMBER;
+BEGIN
+    -- Check if the company exists
+    SELECT COUNT(*) INTO v_company_exists
+    FROM companies
+    WHERE company_id = p_company_id;
+
+    IF v_company_exists = 0 THEN
+        RAISE_APPLICATION_ERROR(-20009, 'Company does not exist');
+    END IF;
+
+    -- Validate input data
+    IF p_salary_min > p_salary_max THEN
+        RAISE_APPLICATION_ERROR(-20010, 'Minimum salary cannot be greater than maximum salary');
+    END IF;
+
+    IF p_deadline_date < SYSDATE THEN
+        RAISE_APPLICATION_ERROR(-20011, 'Deadline date cannot be in the past');
+    END IF;
+
+    -- Create the job posting
+    INSERT INTO job_postings (
+        company_id, title, description, location, 
+        salary_min, salary_max, experience_required, education_required,
+        posting_date, deadline_date, job_type, status
+    ) VALUES (
+        p_company_id, p_title, p_description, p_location,
+        p_salary_min, p_salary_max, p_experience_required, p_education_required,
+        SYSDATE, p_deadline_date, p_job_type, 'OPEN'
+    ) RETURNING job_posting_id INTO v_job_posting_id;
+
+    -- Add skills if provided
+    IF p_skills IS NOT NULL AND p_skills.COUNT > 0 THEN
+        v_skill_count := p_skills.COUNT;
+
+        -- Process each skill
+        FOR i IN 1..v_skill_count LOOP
+            -- Check if skill exists, if not create it
+            SELECT COUNT(*) INTO v_skill_id FROM skills WHERE UPPER(skill_name) = UPPER(p_skills(i));
+            IF v_skill_id = 0 THEN
+                -- Create new skill
+                INSERT INTO skills (skill_name) VALUES (p_skills(i))
+                RETURNING skill_id INTO v_skill_id;
+            ELSE
+                -- Get the skill id
+                SELECT skill_id INTO v_skill_id FROM skills 
+                WHERE UPPER(skill_name) = UPPER(p_skills(i));
+            END IF;
+
+            -- Link skill to job posting with importance level
+            INSERT INTO job_posting_skills (
+                job_posting_id, skill_id, importance_level
+            ) VALUES (
+                v_job_posting_id, v_skill_id, p_importance_levels(i)
+            );
+        END LOOP;
+    END IF;
+
+    -- Create notifications for all job seekers who match this job
+    -- Explicitly call the notification procedure to ensure it happens
+    create_job_match_notifications(v_job_posting_id);
+
+    -- Commit the transaction
+    COMMIT;
+
+EXCEPTION
+    WHEN OTHERS THEN
+        RAISE_APPLICATION_ERROR(-20012, 'Error posting job: ' || SQLERRM);
+END post_job_vacancy;
+
+/
+--------------------------------------------------------
+--  DDL for Procedure REFRESH_INDUSTRY_POS_VIEW
+--------------------------------------------------------
+set define off;
+
+  CREATE OR REPLACE PROCEDURE "PROJECT_ADMIN"."REFRESH_INDUSTRY_POS_VIEW" (
+    p_industry_name VARCHAR2
+) AS
+    v_report_id NUMBER;
+    v_report_name VARCHAR2(100);
+    v_pos_count NUMBER;
+    v_report_data CLOB;
+    v_min_job_id NUMBER;
+
+    -- Temporary table to hold position data
+    TYPE position_record IS RECORD (
+        job_posting_id NUMBER,
+        title VARCHAR2(100),
+        company_name VARCHAR2(100),
+        location VARCHAR2(100),
+        salary_min NUMBER,
+        salary_max NUMBER,
+        deadline_date DATE,
+        application_count NUMBER
+    );
+
+    TYPE position_table IS TABLE OF position_record;
+    v_positions position_table;
+
+BEGIN
+    -- Create a unique report name based on industry
+    v_report_name := 'INDUSTRY_POSITIONS_' || REPLACE(UPPER(p_industry_name), ' ', '_');
+
+    -- Get position data
+    SELECT COUNT(*) INTO v_pos_count
+    FROM job_postings jp, companies c, industries i
+    WHERE jp.company_id = c.company_id
+    AND c.industry_id = i.industry_id
+    AND UPPER(i.industry_name) = UPPER(p_industry_name)
+    AND jp.status = 'OPEN'
+    AND jp.deadline_date > SYSDATE;
+
+    -- Get minimum job_posting_id for later use
+    SELECT MIN(jp.job_posting_id) INTO v_min_job_id
+    FROM job_postings jp, companies c, industries i
+    WHERE jp.company_id = c.company_id
+    AND c.industry_id = i.industry_id
+    AND UPPER(i.industry_name) = UPPER(p_industry_name)
+    AND jp.status = 'OPEN'
+    AND jp.deadline_date > SYSDATE;
+
+    -- Build the JSON report
+    v_report_data := '{';
+    v_report_data := v_report_data || '"industry": "' || p_industry_name || '",';
+    v_report_data := v_report_data || '"generated_date": "' || TO_CHAR(SYSDATE, 'YYYY-MM-DD') || '",';
+    v_report_data := v_report_data || '"position_count": ' || v_pos_count;
+
+    -- If positions exist, add them to the report
+    IF v_pos_count > 0 THEN
+        v_report_data := v_report_data || ',"positions": [';
+
+        -- Cursor for positions
+        FOR pos IN (
+            SELECT 
+                jp.job_posting_id,
+                jp.title,
+                c.company_name as company_name,
+                jp.location,
+                jp.salary_min,
+                jp.salary_max,
+                jp.deadline_date,
+                COUNT(a.application_id) as application_count
+            FROM job_postings jp, companies c, industries i, applications a
+            WHERE jp.company_id = c.company_id
+            AND c.industry_id = i.industry_id
+            AND jp.job_posting_id = a.job_posting_id (+)
+            AND UPPER(i.industry_name) = UPPER(p_industry_name)
+            AND jp.status = 'OPEN'
+            AND jp.deadline_date > SYSDATE
+            GROUP BY jp.job_posting_id, jp.title, c.company_name, jp.location,
+                    jp.salary_min, jp.salary_max, jp.deadline_date
+            ORDER BY jp.deadline_date
+        ) LOOP
+            -- Add comma if not the first item
+            IF pos.job_posting_id != v_min_job_id THEN
+                v_report_data := v_report_data || ',';
+            END IF;
+
+            -- Add position details
+            v_report_data := v_report_data || '{';
+            v_report_data := v_report_data || '"job_id": ' || pos.job_posting_id || ',';
+            v_report_data := v_report_data || '"title": "' || pos.title || '",';
+            v_report_data := v_report_data || '"company": "' || pos.company_name || '",';
+            v_report_data := v_report_data || '"location": "' || pos.location || '",';
+            v_report_data := v_report_data || '"salary_min": ' || NVL(TO_CHAR(pos.salary_min), 'null') || ',';
+            v_report_data := v_report_data || '"salary_max": ' || NVL(TO_CHAR(pos.salary_max), 'null') || ',';
+            v_report_data := v_report_data || '"deadline": "' || TO_CHAR(pos.deadline_date, 'YYYY-MM-DD') || '",';
+            v_report_data := v_report_data || '"applications": ' || pos.application_count;
+            v_report_data := v_report_data || '}';
+        END LOOP;
+
+        v_report_data := v_report_data || ']';
+    END IF;
+
+    v_report_data := v_report_data || '}';
+
+    -- Check if report already exists
+    BEGIN
+        SELECT report_id INTO v_report_id
+        FROM report_views
+        WHERE report_name = v_report_name;
+
+        -- Update existing report
+        UPDATE report_views
+        SET report_data = v_report_data,
+            last_updated = SYSDATE
+        WHERE report_id = v_report_id;
+    EXCEPTION
+        WHEN NO_DATA_FOUND THEN
+            -- Create new report
+            INSERT INTO report_views (report_name, report_data)
+            VALUES (v_report_name, v_report_data);
+    END;
+
+    COMMIT;
+EXCEPTION
+    WHEN OTHERS THEN
+        ROLLBACK;
+        RAISE;
+END refresh_industry_pos_view;
+
+/
+--------------------------------------------------------
+--  DDL for Procedure REFRESH_JOB_MATCHES_MV
+--------------------------------------------------------
+set define off;
+
+  CREATE OR REPLACE PROCEDURE "PROJECT_ADMIN"."REFRESH_JOB_MATCHES_MV" AS
+BEGIN
+    -- Refresh the materialized view
+    DBMS_MVIEW.REFRESH('mv_job_matches', 'C');
+
+    -- Log the refresh
+    DBMS_OUTPUT.PUT_LINE('Materialized view mv_job_matches refreshed at ' || TO_CHAR(SYSDATE, 'YYYY-MM-DD HH24:MI:SS'));
+
+    COMMIT;
+EXCEPTION
+    WHEN OTHERS THEN
+        ROLLBACK;
+        DBMS_OUTPUT.PUT_LINE('Error refreshing materialized view: ' || SQLERRM);
+        RAISE;
+END refresh_job_matches_mv;
+
+/
+--------------------------------------------------------
+--  DDL for Procedure REFRESH_JOB_MATCHES_VIEW
+--------------------------------------------------------
+set define off;
+
+  CREATE OR REPLACE PROCEDURE "PROJECT_ADMIN"."REFRESH_JOB_MATCHES_VIEW" AS
+    v_report_data CLOB;
+    v_report_id NUMBER;
+    v_report_name VARCHAR2(100) := 'JOB_MATCHES_VIEW';
+BEGIN
+    -- Use a simpler approach to avoid JSON syntax complexity
+    v_report_data := '[]';  -- Initialize as empty JSON array
+
+    -- First gather the data
+    DECLARE
+        CURSOR c_matches IS
+            WITH job_seeker_data AS (
+                SELECT js.job_seeker_id, js.first_name, js.last_name, js.email
+                FROM job_seekers js
+            ),
+            job_posting_data AS (
+                SELECT jp.job_posting_id, jp.title, c.company_name as company_name, jp.location, jp.deadline_date
+                FROM job_postings jp
+                JOIN companies c ON jp.company_id = c.company_id
+                WHERE jp.status = 'OPEN'
+                AND jp.deadline_date > SYSDATE
+            ),
+            match_data AS (
+                SELECT 
+                    jsd.job_seeker_id,
+                    jpd.job_posting_id,
+                    jpd.title,
+                    jpd.company_name,
+                    jpd.location,
+                    jpd.deadline_date,
+                    calculate_match_percentage(jsd.job_seeker_id, jpd.job_posting_id) as match_percentage
+                FROM job_seeker_data jsd
+                CROSS JOIN job_posting_data jpd
+                WHERE NOT EXISTS (
+                    SELECT 1 FROM applications a
+                    WHERE a.job_posting_id = jpd.job_posting_id
+                    AND a.job_seeker_id = jsd.job_seeker_id
+                )
+                AND calculate_match_percentage(jsd.job_seeker_id, jpd.job_posting_id) >= 70  -- Only store high matches
+                ORDER BY jsd.job_seeker_id, calculate_match_percentage(jsd.job_seeker_id, jpd.job_posting_id) DESC
+            )
+            SELECT * FROM match_data;
+
+        v_match_rec c_matches%ROWTYPE;
+        v_json_item CLOB;
+    BEGIN
+        -- Create a simple report structure instead of complex JSON
+        OPEN c_matches;
+        LOOP
+            FETCH c_matches INTO v_match_rec;
+            EXIT WHEN c_matches%NOTFOUND;
+
+            -- Build a simple JSON object for each match
+            v_json_item := '{
+                "job_seeker_id": ' || v_match_rec.job_seeker_id || ',
+                "job_posting_id": ' || v_match_rec.job_posting_id || ',
+                "job_title": "' || v_match_rec.title || '",
+                "company_name": "' || v_match_rec.company_name || '",
+                "location": "' || v_match_rec.location || '",
+                "match_percentage": ' || v_match_rec.match_percentage || ',
+                "deadline_date": "' || TO_CHAR(v_match_rec.deadline_date, 'YYYY-MM-DD') || '"
+            }';
+
+            -- Add to the report data
+            IF v_report_data = '[]' THEN
+                v_report_data := '[' || v_json_item;
+            ELSE
+                v_report_data := v_report_data || ',' || v_json_item;
+            END IF;
+        END LOOP;
+
+        -- Close the array
+        IF v_report_data = '[]' THEN
+            NULL; -- Keep it as empty array
+        ELSE
+            v_report_data := v_report_data || ']';
+        END IF;
+
+        CLOSE c_matches;
+    END;
+
+    -- Check if report already exists
+    BEGIN
+        SELECT report_id INTO v_report_id
+        FROM report_views
+        WHERE report_name = v_report_name;
+
+        -- Update existing report
+        UPDATE report_views
+        SET report_data = v_report_data,
+            last_updated = SYSDATE
+        WHERE report_id = v_report_id;
+    EXCEPTION
+        WHEN NO_DATA_FOUND THEN
+            -- Create new report
+            INSERT INTO report_views (report_name, report_data)
+            VALUES (v_report_name, v_report_data);
+    END;
+
+    COMMIT;
+EXCEPTION
+    WHEN OTHERS THEN
+        ROLLBACK;
+        RAISE;
+END refresh_job_matches_view;
+
+/
+--------------------------------------------------------
+--  DDL for Procedure REGISTER_COMPANY
+--------------------------------------------------------
+set define off;
+
+  CREATE OR REPLACE PROCEDURE "PROJECT_ADMIN"."REGISTER_COMPANY" (
+    p_company_name VARCHAR2,
+    p_industry_name VARCHAR2,
+    p_location VARCHAR2,
+    p_description VARCHAR2,
+    p_website VARCHAR2,
+    p_contact_email VARCHAR2,
+    p_contact_phone VARCHAR2,
+    p_username VARCHAR2,
+    p_password VARCHAR2
+) AS
+    v_industry_id NUMBER;
+    v_existing_count NUMBER;
+BEGIN
+    -- Check if the industry exists
+    BEGIN
+        SELECT industry_id INTO v_industry_id 
+        FROM industries 
+        WHERE UPPER(industry_name) = UPPER(p_industry_name);
+    EXCEPTION
+        WHEN NO_DATA_FOUND THEN
+            -- Create new industry if it doesn't exist
+            INSERT INTO industries (industry_name) VALUES (p_industry_name)
+            RETURNING industry_id INTO v_industry_id;
+    END;
+
+    -- Check if the username already exists
+    SELECT COUNT(*) INTO v_existing_count 
+    FROM companies 
+    WHERE username = p_username;
+
+    IF v_existing_count > 0 THEN
+        RAISE_APPLICATION_ERROR(-20003, 'Username already exists');
+    END IF;
+
+    -- Register the company
+    INSERT INTO companies (
+        company_name, industry_id, location, description, website, 
+        contact_email, contact_phone, username, password
+    ) VALUES (
+        p_company_name, v_industry_id, p_location, p_description, p_website,
+        p_contact_email, p_contact_phone, p_username, p_password
+    );
+
+    COMMIT;
+EXCEPTION
+    WHEN OTHERS THEN
+        ROLLBACK;
+        RAISE;
+END register_company;
+
+/
+--------------------------------------------------------
+--  DDL for Procedure REGISTER_JOB_SEEKER
+--------------------------------------------------------
+set define off;
+
+  CREATE OR REPLACE PROCEDURE "PROJECT_ADMIN"."REGISTER_JOB_SEEKER" (
+    p_first_name VARCHAR2,
+    p_last_name VARCHAR2,
+    p_email VARCHAR2,
+    p_phone VARCHAR2 DEFAULT NULL,
+    p_location VARCHAR2 DEFAULT NULL,
+    p_resume_text CLOB DEFAULT NULL,
+    p_experience_years NUMBER DEFAULT NULL,
+    p_education VARCHAR2 DEFAULT NULL,
+    p_desired_salary NUMBER DEFAULT NULL,
+    p_preferred_location VARCHAR2 DEFAULT NULL,
+    p_username VARCHAR2,
+    p_password VARCHAR2,
+    p_skills SYS.ODCIVARCHAR2LIST DEFAULT NULL,   -- List of skill names
+    p_proficiency SYS.ODCINUMBERLIST DEFAULT NULL, -- List of proficiency levels
+    p_experience SYS.ODCINUMBERLIST DEFAULT NULL   -- List of years experience
+) AS
+    v_email_exists NUMBER;
+    v_username_exists NUMBER;
+    v_job_seeker_id NUMBER;
+    v_skill_id NUMBER;
+BEGIN
+    -- Check if email already exists
+    SELECT COUNT(*) INTO v_email_exists
+    FROM job_seekers
+    WHERE email = p_email;
+
+    IF v_email_exists > 0 THEN
+        RAISE_APPLICATION_ERROR(-20003, 'Email is already registered');
+    END IF;
+
+    -- Check if username already exists
+    SELECT COUNT(*) INTO v_username_exists
+    FROM job_seekers
+    WHERE username = p_username;
+
+    IF v_username_exists > 0 THEN
+        RAISE_APPLICATION_ERROR(-20004, 'Username is already taken');
+    END IF;
+
+    -- Insert the new job seeker
+    INSERT INTO job_seekers (
+        first_name, last_name, email, phone, location,
+        resume_text, experience_years, education, desired_salary,
+        preferred_location, registration_date, username, password
+    ) VALUES (
+        p_first_name, p_last_name, p_email, p_phone, p_location,
+        p_resume_text, p_experience_years, p_education, p_desired_salary,
+        p_preferred_location, SYSDATE, p_username, p_password
+    ) RETURNING job_seeker_id INTO v_job_seeker_id;
+
+    -- Add skills if provided
+    IF p_skills IS NOT NULL AND p_skills.COUNT > 0 THEN
+        FOR i IN 1..p_skills.COUNT LOOP
+            -- Check if the skill exists, if not create it
+            BEGIN
+                SELECT skill_id INTO v_skill_id
+                FROM skills
+                WHERE UPPER(skill_name) = UPPER(p_skills(i));
+            EXCEPTION
+                WHEN NO_DATA_FOUND THEN
+                    -- Create new skill
+                    INSERT INTO skills (skill_name)
+                    VALUES (p_skills(i))
+                    RETURNING skill_id INTO v_skill_id;
+            END;
+
+            -- Add skill to job seeker
+            INSERT INTO job_seeker_skills (
+                job_seeker_id, skill_id, proficiency_level, years_experience
+            ) VALUES (
+                v_job_seeker_id, v_skill_id, 
+                p_proficiency(i), p_experience(i)
+            );
+        END LOOP;
+    END IF;
+
+    COMMIT;
+EXCEPTION
+    WHEN OTHERS THEN
+        ROLLBACK;
+        RAISE;
+END register_job_seeker;
+
+/
+--------------------------------------------------------
+--  DDL for Procedure UPDATE_APPLICATION_STATUS
+--------------------------------------------------------
+set define off;
+
+  CREATE OR REPLACE PROCEDURE "PROJECT_ADMIN"."UPDATE_APPLICATION_STATUS" (
+    p_application_id NUMBER,
+    p_new_status VARCHAR2
+) AS
+BEGIN
+    UPDATE applications
+    SET status = p_new_status
+    WHERE application_id = p_application_id;
+
+    COMMIT;
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        RAISE_APPLICATION_ERROR(-20008, 'Application not found');
+    WHEN OTHERS THEN
+        ROLLBACK;
+        RAISE;
+END update_application_status;
+
+/
+--------------------------------------------------------
+--  DDL for Procedure UPDATE_JOB_VACANCY
+--------------------------------------------------------
+set define off;
+
+  CREATE OR REPLACE PROCEDURE "PROJECT_ADMIN"."UPDATE_JOB_VACANCY" (
+    p_job_posting_id NUMBER,
+    p_title VARCHAR2 DEFAULT NULL,
+    p_description CLOB DEFAULT NULL,
+    p_location VARCHAR2 DEFAULT NULL,
+    p_salary_min NUMBER DEFAULT NULL,
+    p_salary_max NUMBER DEFAULT NULL,
+    p_experience_required NUMBER DEFAULT NULL,
+    p_education_required VARCHAR2 DEFAULT NULL,
+    p_deadline_date DATE DEFAULT NULL,
+    p_status VARCHAR2 DEFAULT NULL,
+    p_job_type VARCHAR2 DEFAULT NULL
+) AS
+    v_job_exists NUMBER;
+BEGIN
+    -- Check if the job posting exists
+    SELECT COUNT(*) INTO v_job_exists
+    FROM job_postings
+    WHERE job_posting_id = p_job_posting_id;
+
+    IF v_job_exists = 0 THEN
+        RAISE_APPLICATION_ERROR(-20009, 'Job posting not found');
+    END IF;
+
+    -- Update the job posting
+    UPDATE job_postings
+    SET title = COALESCE(p_title, title),
+        description = COALESCE(p_description, description),
+        location = COALESCE(p_location, location),
+        salary_min = COALESCE(p_salary_min, salary_min),
+        salary_max = COALESCE(p_salary_max, salary_max),
+        experience_required = COALESCE(p_experience_required, experience_required),
+        education_required = COALESCE(p_education_required, education_required),
+        deadline_date = COALESCE(p_deadline_date, deadline_date),
+        status = COALESCE(p_status, status),
+        job_type = COALESCE(p_job_type, job_type)
+    WHERE job_posting_id = p_job_posting_id;
+
+    COMMIT;
+EXCEPTION
+    WHEN OTHERS THEN
+        ROLLBACK;
+        RAISE;
+END update_job_vacancy;
+
+/
+--------------------------------------------------------
+--  DDL for Package JOB_NOTIFICATION_PKG
+--------------------------------------------------------
+
+  CREATE OR REPLACE PACKAGE "PROJECT_ADMIN"."JOB_NOTIFICATION_PKG" AS
+    -- Direct call to create notifications for a specific job
+    PROCEDURE process_job_notification(p_job_id NUMBER);
+
+    -- Called from the post_job_vacancy procedure to ensure notifications are created
+    PROCEDURE notify_for_new_job(p_job_id NUMBER);
+END job_notification_pkg;
+
+/
+--------------------------------------------------------
+--  DDL for Package Body JOB_NOTIFICATION_PKG
+--------------------------------------------------------
+
+  CREATE OR REPLACE PACKAGE BODY "PROJECT_ADMIN"."JOB_NOTIFICATION_PKG" AS
+    -- Direct call to create notifications for a specific job
+    PROCEDURE process_job_notification(p_job_id NUMBER) IS
+    BEGIN
+        -- Call the notification procedure directly
+        create_job_match_notifications(p_job_id);
+    EXCEPTION
+        WHEN OTHERS THEN
+            DBMS_OUTPUT.PUT_LINE('Error processing notification for job ' || p_job_id || ': ' || SQLERRM);
+    END process_job_notification;
+
+    -- Called from post_job_vacancy to ensure notifications
+    PROCEDURE notify_for_new_job(p_job_id NUMBER) IS
+    BEGIN
+        -- This explicitly creates notifications for a new job
+        -- Called directly from the job posting procedure
+        process_job_notification(p_job_id);
+    END notify_for_new_job;
+END job_notification_pkg;
+
+/
+--------------------------------------------------------
+--  DDL for Function CALCULATE_MATCH_PERCENTAGE
+--------------------------------------------------------
+
+  CREATE OR REPLACE FUNCTION "PROJECT_ADMIN"."CALCULATE_MATCH_PERCENTAGE" (
+    p_job_seeker_id NUMBER,
+    p_job_posting_id NUMBER
+) RETURN NUMBER AS
+    v_match_percentage NUMBER := 0;
+    v_total_skills NUMBER := 0;
+    v_matched_skills NUMBER := 0;
+    v_skill_match NUMBER := 0;
+    v_experience_match NUMBER := 0;
+    v_education_match NUMBER := 0;
+    v_location_match NUMBER := 0;
+    v_salary_match NUMBER := 0;
+
+    v_required_education VARCHAR2(255);
+    v_required_experience NUMBER;
+    v_job_location VARCHAR2(100);
+    v_salary_min NUMBER;
+    v_salary_max NUMBER;
+
+    v_seeker_education VARCHAR2(255);
+    v_seeker_experience NUMBER;
+    v_seeker_location VARCHAR2(100);
+    v_seeker_desired_salary NUMBER;
+
+    -- Cursors for skills
+    CURSOR c_job_skills IS
+        SELECT jps.skill_id, jps.importance_level
+        FROM job_posting_skills jps
+        WHERE jps.job_posting_id = p_job_posting_id;
+
+    -- Skill match variables
+    v_skill_id NUMBER;
+    v_proficiency NUMBER;
+    v_has_skill BOOLEAN;
+
+BEGIN
+    -- Get job requirements
+    SELECT education_required, experience_required, location, salary_min, salary_max
+    INTO v_required_education, v_required_experience, v_job_location, v_salary_min, v_salary_max
+    FROM job_postings
+    WHERE job_posting_id = p_job_posting_id;
+
+    -- Get job seeker details
+    SELECT education, experience_years, preferred_location, desired_salary
+    INTO v_seeker_education, v_seeker_experience, v_seeker_location, v_seeker_desired_salary
+    FROM job_seekers
+    WHERE job_seeker_id = p_job_seeker_id;
+
+    -- Calculate skill match (40% of total) using nested loops instead of associative arrays
+    FOR job_skill IN c_job_skills LOOP
+        v_total_skills := v_total_skills + job_skill.importance_level;
+        v_has_skill := FALSE;
+        v_proficiency := 0;
+
+        -- Check if the job seeker has this skill using a direct query
+        FOR seeker_skill IN (SELECT skill_id, proficiency_level 
+                            FROM job_seeker_skills 
+                            WHERE job_seeker_id = p_job_seeker_id 
+                            AND skill_id = job_skill.skill_id) LOOP
+            v_has_skill := TRUE;
+            v_proficiency := seeker_skill.proficiency_level;
+            EXIT; -- Found the skill, no need to continue loop
+        END LOOP;
+
+        -- If job seeker has the skill, add to match score
+        IF v_has_skill THEN
+            v_matched_skills := v_matched_skills + 
+                (job_skill.importance_level * v_proficiency / 5);
+        END IF;
+    END LOOP;
+
+    -- Avoid division by zero
+    IF v_total_skills > 0 THEN
+        v_skill_match := (v_matched_skills / v_total_skills) * 40; -- Skills are 40% of total match
+    END IF;
+
+    -- Calculate experience match (20% of total)
+    IF v_required_experience > 0 THEN
+        IF v_seeker_experience >= v_required_experience THEN
+            v_experience_match := 20;
+        ELSE
+            v_experience_match := (v_seeker_experience / v_required_experience) * 20;
+        END IF;
+    ELSE
+        v_experience_match := 20; -- If no experience required, full match
+    END IF;
+
+    -- Calculate education match (15% of total)
+    IF v_required_education IS NOT NULL AND v_seeker_education IS NOT NULL THEN
+        IF INSTR(UPPER(v_seeker_education), UPPER(v_required_education)) > 0 THEN
+            v_education_match := 15;
+        ELSE
+            v_education_match := 0;
+        END IF;
+    ELSE
+        v_education_match := 15; -- If no education required, full match
+    END IF;
+
+    -- Calculate location match (15% of total)
+    IF v_job_location IS NOT NULL AND v_seeker_location IS NOT NULL THEN
+        IF UPPER(v_job_location) = UPPER(v_seeker_location) THEN
+            v_location_match := 15;
+        ELSE
+            v_location_match := 0;
+        END IF;
+    ELSE
+        v_location_match := 15; -- If no location specified, full match
+    END IF;
+
+    -- Calculate salary match (10% of total)
+    IF v_salary_min IS NOT NULL AND v_salary_max IS NOT NULL AND v_seeker_desired_salary IS NOT NULL THEN
+        IF v_seeker_desired_salary BETWEEN v_salary_min AND v_salary_max THEN
+            v_salary_match := 10;
+        ELSIF v_seeker_desired_salary < v_salary_min THEN
+            v_salary_match := 10; -- Willing to work for less than minimum
+        ELSE
+            -- How much over the maximum salary
+            v_salary_match := 10 * (1 - LEAST(1, (v_seeker_desired_salary - v_salary_max) / v_salary_max));
+        END IF;
+    ELSE
+        v_salary_match := 10; -- If no salary info, full match
+    END IF;
+
+    -- Calculate total match percentage
+    v_match_percentage := v_skill_match + v_experience_match + v_education_match + 
+                          v_location_match + v_salary_match;
+
+    -- Ensure the percentage is between 0 and 100
+    RETURN GREATEST(0, LEAST(100, ROUND(v_match_percentage)));
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        RETURN 0;
+    WHEN OTHERS THEN
+        RETURN 0;
+END calculate_match_percentage;
+
+/
+--------------------------------------------------------
+--  DDL for Function GENERATE_DYNAMIC_REPORT
+--------------------------------------------------------
+
+  CREATE OR REPLACE FUNCTION "PROJECT_ADMIN"."GENERATE_DYNAMIC_REPORT" (
+    p_report_type VARCHAR2,
+    p_parameter1 VARCHAR2 DEFAULT NULL,
+    p_parameter2 VARCHAR2 DEFAULT NULL,
+    p_parameter3 VARCHAR2 DEFAULT NULL
+) RETURN SYS_REFCURSOR AS
+    v_cursor SYS_REFCURSOR;
+BEGIN
+    IF p_report_type = 'TOP_COMPANIES_BY_JOBS' THEN
+        -- Companies with most job postings
+        OPEN v_cursor FOR
+            SELECT * FROM (
+                SELECT c.company_name, COUNT(jp.job_posting_id) as job_count
+                FROM companies c
+                JOIN job_postings jp ON c.company_id = jp.company_id
+                GROUP BY c.company_name
+                ORDER BY COUNT(jp.job_posting_id) DESC
+            ) WHERE ROWNUM <= NVL(TO_NUMBER(p_parameter1), 10);
+
+    ELSIF p_report_type = 'JOBS_BY_LOCATION' THEN
+        -- Job postings by location
+        OPEN v_cursor FOR
+            SELECT jp.location, COUNT(jp.job_posting_id) as job_count
+            FROM job_postings jp
+            WHERE jp.status = 'OPEN'
+            AND (p_parameter1 IS NULL OR UPPER(jp.location) LIKE '%' || UPPER(p_parameter1) || '%')
+            GROUP BY jp.location
+            ORDER BY COUNT(jp.job_posting_id) DESC;
+
+    ELSIF p_report_type = 'SALARY_RANGE_ANALYSIS' THEN
+        -- Salary range analysis by industry or location
+        OPEN v_cursor FOR
+            SELECT 
+                CASE
+                    WHEN p_parameter1 = 'INDUSTRY' THEN i.industry_name
+                    WHEN p_parameter1 = 'LOCATION' THEN jp.location
+                    ELSE 'ALL'
+                END as category,
+                COUNT(jp.job_posting_id) as job_count,
+                MIN(jp.salary_min) as min_salary,
+                AVG((jp.salary_min + jp.salary_max)/2) as avg_salary,
+                MAX(jp.salary_max) as max_salary
+            FROM job_postings jp
+            JOIN companies c ON jp.company_id = c.company_id
+            JOIN industries i ON c.industry_id = i.industry_id
+            WHERE jp.status = 'OPEN'
+            AND jp.salary_min IS NOT NULL
+            AND jp.salary_max IS NOT NULL
+            GROUP BY 
+                CASE
+                    WHEN p_parameter1 = 'INDUSTRY' THEN i.industry_name
+                    WHEN p_parameter1 = 'LOCATION' THEN jp.location
+                    ELSE 'ALL'
+                END
+            ORDER BY COUNT(jp.job_posting_id) DESC;
+
+    ELSIF p_report_type = 'JOB_SEEKER_SKILLS_GAP' THEN
+        -- Analysis of skills gap between job seekers and job requirements
+        OPEN v_cursor FOR
+            WITH job_required_skills AS (
+                SELECT s.skill_name, COUNT(jps.job_posting_id) as required_count
+                FROM skills s
+                JOIN job_posting_skills jps ON s.skill_id = jps.skill_id
+                JOIN job_postings jp ON jps.job_posting_id = jp.job_posting_id
+                WHERE jp.status = 'OPEN'
+                GROUP BY s.skill_name
+            ),
+            seeker_skills AS (
+                SELECT s.skill_name, COUNT(jss.job_seeker_id) as seeker_count
+                FROM skills s
+                JOIN job_seeker_skills jss ON s.skill_id = jss.skill_id
+                GROUP BY s.skill_name
+            )
+            SELECT 
+                jrs.skill_name,
+                jrs.required_count,
+                NVL(ss.seeker_count, 0) as seeker_count,
+                CASE 
+                    WHEN ss.seeker_count IS NULL THEN 0
+                    ELSE ROUND((ss.seeker_count / NULLIF(jrs.required_count, 0)) * 100, 2)
+                END as supply_demand_ratio
+            FROM job_required_skills jrs
+            LEFT JOIN seeker_skills ss ON jrs.skill_name = ss.skill_name
+            WHERE jrs.required_count > 0
+            ORDER BY 
+                CASE 
+                    WHEN ss.seeker_count IS NULL THEN 0
+                    ELSE ROUND((ss.seeker_count / NULLIF(jrs.required_count, 0)) * 100, 2)
+                END;
+
+    ELSE
+        -- Invalid report type
+        RAISE_APPLICATION_ERROR(-20010, 'Invalid report type');
+    END IF;
+
+    RETURN v_cursor;
+EXCEPTION
+    WHEN OTHERS THEN
+        RAISE;
+END generate_dynamic_report;
+
+/
+--------------------------------------------------------
+--  DDL for Function GET_COMPANY_APPLICATION_STATS
+--------------------------------------------------------
+
+  CREATE OR REPLACE FUNCTION "PROJECT_ADMIN"."GET_COMPANY_APPLICATION_STATS" (
+    p_company_id NUMBER
+) RETURN SYS_REFCURSOR AS
+    v_cursor SYS_REFCURSOR;
+BEGIN
+    OPEN v_cursor FOR
+        SELECT jp.job_posting_id, jp.title,
+               COUNT(a.application_id) as total_applications,
+               SUM(CASE WHEN a.status = 'PENDING' THEN 1 ELSE 0 END) as pending_count,
+               SUM(CASE WHEN a.status = 'UNDER_REVIEW' THEN 1 ELSE 0 END) as under_review_count,
+               SUM(CASE WHEN a.status = 'REJECTED' THEN 1 ELSE 0 END) as rejected_count,
+               SUM(CASE WHEN a.status = 'ACCEPTED' THEN 1 ELSE 0 END) as accepted_count,
+               SUM(CASE WHEN a.status = 'INTERVIEW' THEN 1 ELSE 0 END) as interview_count,
+               AVG(a.match_percentage) as avg_match_percentage
+        FROM job_postings jp
+        LEFT JOIN applications a ON jp.job_posting_id = a.job_posting_id
+        WHERE jp.company_id = p_company_id
+        GROUP BY jp.job_posting_id, jp.title
+        ORDER BY COUNT(a.application_id) DESC;
+
+    RETURN v_cursor;
+EXCEPTION
+    WHEN OTHERS THEN
+        RAISE;
+END get_company_application_stats;
+
+/
+--------------------------------------------------------
+--  DDL for Function GET_INDUSTRY_POSITIONS
+--------------------------------------------------------
+
+  CREATE OR REPLACE FUNCTION "PROJECT_ADMIN"."GET_INDUSTRY_POSITIONS" (
+    p_industry_name VARCHAR2
+) RETURN SYS_REFCURSOR AS
+    v_cursor SYS_REFCURSOR;
+BEGIN
+    OPEN v_cursor FOR
+        SELECT jp.job_posting_id, jp.title, c.company_name as company_name, jp.location,
+               jp.salary_min, jp.salary_max, jp.deadline_date,
+               COUNT(a.application_id) as application_count
+        FROM job_postings jp
+        JOIN companies c ON jp.company_id = c.company_id
+        JOIN industries i ON c.industry_id = i.industry_id
+        LEFT JOIN applications a ON jp.job_posting_id = a.job_posting_id
+        WHERE UPPER(i.industry_name) = UPPER(p_industry_name)
+        AND jp.status = 'OPEN'
+        AND jp.deadline_date > SYSDATE
+        GROUP BY jp.job_posting_id, jp.title, c.company_name, jp.location,
+                 jp.salary_min, jp.salary_max, jp.deadline_date
+        ORDER BY jp.posting_date DESC;
+
+    RETURN v_cursor;
+EXCEPTION
+    WHEN OTHERS THEN
+        RAISE;
+END get_industry_positions;
+
+/
+--------------------------------------------------------
+--  DDL for Function GET_JOB_SEEKER_NOTIFICATIONS
+--------------------------------------------------------
+
+  CREATE OR REPLACE FUNCTION "PROJECT_ADMIN"."GET_JOB_SEEKER_NOTIFICATIONS" (
+    p_job_seeker_id NUMBER
+) RETURN SYS_REFCURSOR AS
+    v_cursor SYS_REFCURSOR;
+BEGIN
+    OPEN v_cursor FOR
+        SELECT n.notification_id, n.notification_type, n.notification_message,
+               n.creation_date, n.is_read, n.job_posting_id
+        FROM notifications n
+        WHERE n.job_seeker_id = p_job_seeker_id
+        ORDER BY n.creation_date DESC;
+
+    RETURN v_cursor;
+EXCEPTION
+    WHEN OTHERS THEN
+        RAISE;
+END get_job_seeker_notifications;
+
+/
+--------------------------------------------------------
+--  DDL for Function GET_TOP_JOB_MATCHES
+--------------------------------------------------------
+
+  CREATE OR REPLACE FUNCTION "PROJECT_ADMIN"."GET_TOP_JOB_MATCHES" (
+    p_job_seeker_id NUMBER,
+    p_top_n NUMBER DEFAULT 5
+) RETURN SYS_REFCURSOR AS
+    v_cursor SYS_REFCURSOR;
+BEGIN
+   OPEN v_cursor FOR
+    SELECT * FROM (
+        SELECT 
+            job_posting_id, 
+            job_title, 
+            company_name, 
+            location, 
+            match_percentage,
+            deadline_date
+        FROM 
+            mv_job_matches
+        WHERE 
+            job_seeker_id = p_job_seeker_id
+        ORDER BY 
+            match_percentage DESC
+    ) WHERE ROWNUM <= p_top_n;
+
+    RETURN v_cursor;
+EXCEPTION
+    WHEN OTHERS THEN
+        RAISE;
+END get_top_job_matches;
+
+/
+--------------------------------------------------------
+--  DDL for Function GET_TOP_MATCHING_CANDIDATES
+--------------------------------------------------------
+
+  CREATE OR REPLACE FUNCTION "PROJECT_ADMIN"."GET_TOP_MATCHING_CANDIDATES" (
+    p_job_posting_id NUMBER,
+    p_top_n NUMBER DEFAULT 10
+) RETURN SYS_REFCURSOR AS
+    v_cursor SYS_REFCURSOR;
+BEGIN
+    OPEN v_cursor FOR
+        SELECT * FROM (
+            SELECT js.job_seeker_id, js.first_name, js.last_name, js.email,
+                   calculate_match_percentage(js.job_seeker_id, p_job_posting_id) as match_percentage
+            FROM job_seekers js
+            ORDER BY calculate_match_percentage(js.job_seeker_id, p_job_posting_id) DESC
+        ) WHERE ROWNUM <= p_top_n;
+
+    RETURN v_cursor;
+EXCEPTION
+    WHEN OTHERS THEN
+        RAISE;
+END get_top_matching_candidates;
+
+/
+--------------------------------------------------------
+--  DDL for Function GET_TOP_SKILLS
+--------------------------------------------------------
+
+  CREATE OR REPLACE FUNCTION "PROJECT_ADMIN"."GET_TOP_SKILLS" (
+    p_top_n NUMBER DEFAULT 5
+) RETURN SYS_REFCURSOR AS
+    v_cursor SYS_REFCURSOR;
+BEGIN
+    OPEN v_cursor FOR
+        SELECT * FROM (
+            SELECT s.skill_name, COUNT(jps.job_posting_id) as job_count,
+                   AVG(jps.importance_level) as avg_importance
+            FROM skills s
+            JOIN job_posting_skills jps ON s.skill_id = jps.skill_id
+            JOIN job_postings jp ON jps.job_posting_id = jp.job_posting_id
+            WHERE jp.status = 'OPEN'
+            GROUP BY s.skill_name
+            ORDER BY COUNT(jps.job_posting_id) DESC, AVG(jps.importance_level) DESC
+        ) WHERE ROWNUM <= p_top_n;
+
+    RETURN v_cursor;
+EXCEPTION
+    WHEN OTHERS THEN
+        RAISE;
+END get_top_skills;
+
+/
+--------------------------------------------------------
+--  DDL for Function RECOMMEND_JOBS
+--------------------------------------------------------
+
+  CREATE OR REPLACE FUNCTION "PROJECT_ADMIN"."RECOMMEND_JOBS" (
+    p_job_seeker_id NUMBER,
+    p_top_n NUMBER DEFAULT 5
+) RETURN SYS_REFCURSOR AS
+    v_cursor SYS_REFCURSOR;
+BEGIN
+    OPEN v_cursor FOR
+        SELECT * FROM (
+            SELECT
+                job_posting_id, 
+                job_title as title,
+                company_name,
+                location,
+                match_percentage
+            FROM 
+                mv_job_matches
+            WHERE 
+                job_seeker_id = p_job_seeker_id
+            ORDER BY 
+                match_percentage DESC
+        ) WHERE ROWNUM <= p_top_n;
+
+    RETURN v_cursor;
+EXCEPTION
+    WHEN OTHERS THEN
+        RAISE;
+END recommend_jobs;
+
+/
+--------------------------------------------------------
+--  Constraints for Table APPLICATIONS
+--------------------------------------------------------
+
+  ALTER TABLE "PROJECT_ADMIN"."APPLICATIONS" ADD CONSTRAINT "UNIQUE_APPLICATION" UNIQUE ("JOB_POSTING_ID", "JOB_SEEKER_ID")
+  USING INDEX PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS"  ENABLE;
+  ALTER TABLE "PROJECT_ADMIN"."APPLICATIONS" ADD PRIMARY KEY ("APPLICATION_ID")
+  USING INDEX PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS"  ENABLE;
+  ALTER TABLE "PROJECT_ADMIN"."APPLICATIONS" ADD CHECK (status IN ('PENDING', 'UNDER_REVIEW', 'REJECTED', 'ACCEPTED', 'INTERVIEW')) ENABLE;
+--------------------------------------------------------
+--  Constraints for Table COMPANIES
+--------------------------------------------------------
+
+  ALTER TABLE "PROJECT_ADMIN"."COMPANIES" ADD UNIQUE ("USERNAME")
+  USING INDEX PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS"  ENABLE;
+  ALTER TABLE "PROJECT_ADMIN"."COMPANIES" ADD PRIMARY KEY ("COMPANY_ID")
+  USING INDEX PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS"  ENABLE;
+  ALTER TABLE "PROJECT_ADMIN"."COMPANIES" MODIFY ("PASSWORD" NOT NULL ENABLE);
+  ALTER TABLE "PROJECT_ADMIN"."COMPANIES" MODIFY ("USERNAME" NOT NULL ENABLE);
+  ALTER TABLE "PROJECT_ADMIN"."COMPANIES" MODIFY ("CONTACT_EMAIL" NOT NULL ENABLE);
+  ALTER TABLE "PROJECT_ADMIN"."COMPANIES" MODIFY ("COMPANY_NAME" NOT NULL ENABLE);
+--------------------------------------------------------
+--  Constraints for Table INDUSTRIES
+--------------------------------------------------------
+
+  ALTER TABLE "PROJECT_ADMIN"."INDUSTRIES" ADD UNIQUE ("INDUSTRY_NAME")
+  USING INDEX PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS"  ENABLE;
+  ALTER TABLE "PROJECT_ADMIN"."INDUSTRIES" ADD PRIMARY KEY ("INDUSTRY_ID")
+  USING INDEX PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS"  ENABLE;
+  ALTER TABLE "PROJECT_ADMIN"."INDUSTRIES" MODIFY ("INDUSTRY_NAME" NOT NULL ENABLE);
+--------------------------------------------------------
+--  Constraints for Table JOB_POSTINGS
+--------------------------------------------------------
+
+  ALTER TABLE "PROJECT_ADMIN"."JOB_POSTINGS" ADD PRIMARY KEY ("JOB_POSTING_ID")
+  USING INDEX PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS"  ENABLE;
+  ALTER TABLE "PROJECT_ADMIN"."JOB_POSTINGS" ADD CHECK (job_type IN ('FULL_TIME', 'PART_TIME', 'CONTRACT', 'INTERNSHIP')) ENABLE;
+  ALTER TABLE "PROJECT_ADMIN"."JOB_POSTINGS" ADD CHECK (status IN ('OPEN', 'CLOSED', 'UNDER REVIEW')) ENABLE;
+  ALTER TABLE "PROJECT_ADMIN"."JOB_POSTINGS" MODIFY ("TITLE" NOT NULL ENABLE);
+--------------------------------------------------------
+--  Constraints for Table JOB_POSTING_SKILLS
+--------------------------------------------------------
+
+  ALTER TABLE "PROJECT_ADMIN"."JOB_POSTING_SKILLS" ADD PRIMARY KEY ("JOB_POSTING_ID", "SKILL_ID")
+  USING INDEX PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS"  ENABLE;
+  ALTER TABLE "PROJECT_ADMIN"."JOB_POSTING_SKILLS" ADD CHECK (importance_level BETWEEN 1 AND 5) ENABLE;
+--------------------------------------------------------
+--  Constraints for Table JOB_SEEKERS
+--------------------------------------------------------
+
+  ALTER TABLE "PROJECT_ADMIN"."JOB_SEEKERS" ADD UNIQUE ("USERNAME")
+  USING INDEX PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS"  ENABLE;
+  ALTER TABLE "PROJECT_ADMIN"."JOB_SEEKERS" ADD UNIQUE ("EMAIL")
+  USING INDEX PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS"  ENABLE;
+  ALTER TABLE "PROJECT_ADMIN"."JOB_SEEKERS" ADD PRIMARY KEY ("JOB_SEEKER_ID")
+  USING INDEX PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS"  ENABLE;
+  ALTER TABLE "PROJECT_ADMIN"."JOB_SEEKERS" MODIFY ("PASSWORD" NOT NULL ENABLE);
+  ALTER TABLE "PROJECT_ADMIN"."JOB_SEEKERS" MODIFY ("USERNAME" NOT NULL ENABLE);
+  ALTER TABLE "PROJECT_ADMIN"."JOB_SEEKERS" MODIFY ("EMAIL" NOT NULL ENABLE);
+  ALTER TABLE "PROJECT_ADMIN"."JOB_SEEKERS" MODIFY ("LAST_NAME" NOT NULL ENABLE);
+  ALTER TABLE "PROJECT_ADMIN"."JOB_SEEKERS" MODIFY ("FIRST_NAME" NOT NULL ENABLE);
+--------------------------------------------------------
+--  Constraints for Table JOB_SEEKER_SKILLS
+--------------------------------------------------------
+
+  ALTER TABLE "PROJECT_ADMIN"."JOB_SEEKER_SKILLS" ADD PRIMARY KEY ("JOB_SEEKER_ID", "SKILL_ID")
+  USING INDEX PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS"  ENABLE;
+  ALTER TABLE "PROJECT_ADMIN"."JOB_SEEKER_SKILLS" ADD CHECK (proficiency_level BETWEEN 1 AND 5) ENABLE;
+--------------------------------------------------------
+--  Constraints for Table NOTIFICATIONS
+--------------------------------------------------------
+
+  ALTER TABLE "PROJECT_ADMIN"."NOTIFICATIONS" ADD PRIMARY KEY ("NOTIFICATION_ID")
+  USING INDEX PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS"  ENABLE;
+  ALTER TABLE "PROJECT_ADMIN"."NOTIFICATIONS" ADD CHECK (is_read IN (0,1)) ENABLE;
+  ALTER TABLE "PROJECT_ADMIN"."NOTIFICATIONS" MODIFY ("NOTIFICATION_TYPE" NOT NULL ENABLE);
+--------------------------------------------------------
+--  Constraints for Table REPORT_VIEWS
+--------------------------------------------------------
+
+  ALTER TABLE "PROJECT_ADMIN"."REPORT_VIEWS" ADD PRIMARY KEY ("REPORT_ID")
+  USING INDEX PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS"  ENABLE;
+  ALTER TABLE "PROJECT_ADMIN"."REPORT_VIEWS" MODIFY ("REPORT_NAME" NOT NULL ENABLE);
+--------------------------------------------------------
+--  Constraints for Table SKILLS
+--------------------------------------------------------
+
+  ALTER TABLE "PROJECT_ADMIN"."SKILLS" ADD UNIQUE ("SKILL_NAME")
+  USING INDEX PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS"  ENABLE;
+  ALTER TABLE "PROJECT_ADMIN"."SKILLS" ADD PRIMARY KEY ("SKILL_ID")
+  USING INDEX PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS"  ENABLE;
+  ALTER TABLE "PROJECT_ADMIN"."SKILLS" MODIFY ("SKILL_NAME" NOT NULL ENABLE);
+--------------------------------------------------------
+--  Ref Constraints for Table APPLICATIONS
+--------------------------------------------------------
+
+  ALTER TABLE "PROJECT_ADMIN"."APPLICATIONS" ADD FOREIGN KEY ("JOB_POSTING_ID")
+	  REFERENCES "PROJECT_ADMIN"."JOB_POSTINGS" ("JOB_POSTING_ID") ENABLE;
+  ALTER TABLE "PROJECT_ADMIN"."APPLICATIONS" ADD FOREIGN KEY ("JOB_SEEKER_ID")
+	  REFERENCES "PROJECT_ADMIN"."JOB_SEEKERS" ("JOB_SEEKER_ID") ENABLE;
+--------------------------------------------------------
+--  Ref Constraints for Table COMPANIES
+--------------------------------------------------------
+
+  ALTER TABLE "PROJECT_ADMIN"."COMPANIES" ADD FOREIGN KEY ("INDUSTRY_ID")
+	  REFERENCES "PROJECT_ADMIN"."INDUSTRIES" ("INDUSTRY_ID") ENABLE;
+--------------------------------------------------------
+--  Ref Constraints for Table JOB_POSTINGS
+--------------------------------------------------------
+
+  ALTER TABLE "PROJECT_ADMIN"."JOB_POSTINGS" ADD FOREIGN KEY ("COMPANY_ID")
+	  REFERENCES "PROJECT_ADMIN"."COMPANIES" ("COMPANY_ID") ENABLE;
+--------------------------------------------------------
+--  Ref Constraints for Table JOB_POSTING_SKILLS
+--------------------------------------------------------
+
+  ALTER TABLE "PROJECT_ADMIN"."JOB_POSTING_SKILLS" ADD FOREIGN KEY ("JOB_POSTING_ID")
+	  REFERENCES "PROJECT_ADMIN"."JOB_POSTINGS" ("JOB_POSTING_ID") ENABLE;
+  ALTER TABLE "PROJECT_ADMIN"."JOB_POSTING_SKILLS" ADD FOREIGN KEY ("SKILL_ID")
+	  REFERENCES "PROJECT_ADMIN"."SKILLS" ("SKILL_ID") ENABLE;
+--------------------------------------------------------
+--  Ref Constraints for Table JOB_SEEKER_SKILLS
+--------------------------------------------------------
+
+  ALTER TABLE "PROJECT_ADMIN"."JOB_SEEKER_SKILLS" ADD FOREIGN KEY ("JOB_SEEKER_ID")
+	  REFERENCES "PROJECT_ADMIN"."JOB_SEEKERS" ("JOB_SEEKER_ID") ENABLE;
+  ALTER TABLE "PROJECT_ADMIN"."JOB_SEEKER_SKILLS" ADD FOREIGN KEY ("SKILL_ID")
+	  REFERENCES "PROJECT_ADMIN"."SKILLS" ("SKILL_ID") ENABLE;
+--------------------------------------------------------
+--  Ref Constraints for Table NOTIFICATIONS
+--------------------------------------------------------
+
+  ALTER TABLE "PROJECT_ADMIN"."NOTIFICATIONS" ADD FOREIGN KEY ("JOB_SEEKER_ID")
+	  REFERENCES "PROJECT_ADMIN"."JOB_SEEKERS" ("JOB_SEEKER_ID") ENABLE;
+  ALTER TABLE "PROJECT_ADMIN"."NOTIFICATIONS" ADD FOREIGN KEY ("JOB_POSTING_ID")
+	  REFERENCES "PROJECT_ADMIN"."JOB_POSTINGS" ("JOB_POSTING_ID") ENABLE;
